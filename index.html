@@ -1,0 +1,537 @@
+<title>鯉ライフ</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+  /* Layout: one reading column; each feature is text + phone screenshot, alternating sides; dark pond hero with real koi renders on top. */
+  :root {
+    --bg: #f0f5f3;          /* paper with a pond-green bias */
+    --surface: #ffffff;
+    --ink: #10292b;
+    --muted: #4c6466;
+    --line: #d2dfdc;
+    --accent: #d6361d;      /* hi (koi red) */
+    --accent-ink: #ffffff;
+    --gold: #a9731a;        /* ogon (gold) */
+    --pond: #0b3b3d;        /* hero water, same in both themes */
+    --pond-deep: #072a2c;
+    --pond-ink: #e9f4f1;
+    --font-display: "Shippori Mincho B1", "Hiragino Mincho ProN", "Yu Mincho", serif;
+    --font-body: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #091b1c; --surface: #102a2c; --ink: #e5f0ee; --muted: #9bb4b1; --line: #23413f;
+      --accent: #ff6f52; --accent-ink: #1a0a06; --gold: #e2b556; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #091b1c; --surface: #102a2c; --ink: #e5f0ee; --muted: #9bb4b1; --line: #23413f;
+    --accent: #ff6f52; --accent-ink: #1a0a06; --gold: #e2b556; color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg); color: var(--ink);
+    font-family: var(--font-body); font-size: 16px; line-height: 1.85;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 800; line-height: 1.35; text-wrap: balance; margin: 0; }
+  p { margin: 0; }
+  a { color: inherit; }
+  .wrap {
+    max-width: 1040px; margin: 0 auto;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  .eyebrow {
+    font-size: 12px; font-weight: 700; letter-spacing: .18em; color: var(--accent);
+    margin-bottom: 10px;
+  }
+
+  /* ---------- hero ---------- */
+  .hero { background: var(--pond); color: var(--pond-ink); position: relative; overflow: hidden; }
+  .hero .scene { position: absolute; inset: 0; width: 100%; height: 100%; }
+  /* Hero koi swim in circles. Each .k is the centre of a circle (a point, placed by percent), .orbit rotates around that point,
+     and .fish sits at radius --r from the centre, turned 90deg so its head follows the circle. The circle plus the koi stay inside
+     the hero box (centre and --r/--w are chosen so that r + w/2 never reaches the edge), so nothing is cropped on any width. */
+  .hero-koi { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+  .hero-koi .k { position: absolute; width: 0; height: 0; }
+  .hero-koi .orbit { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+  /* All koi circle counter-clockwise (left-handed), so the head points up on the right side of the circle: rotate(-90deg). */
+  .hero-koi .fish {
+    position: absolute; display: block; max-width: none; height: auto;
+    width: var(--w); left: calc(var(--r) - var(--w) / 2); top: calc(var(--w) * -0.222);
+    transform: rotate(-90deg);
+  }
+  /* radius --r is 1.5x the earlier one; the koi are a little smaller so r + w/2 still fits in the hero (checked at 721-1440px) */
+  .hero-koi .k1 { left: 74%; top: 46%; --w: clamp(100px, 12vw, 150px); --r: clamp(93px, 12.75vw, 180px); }
+  .hero-koi .k2 { left: 50%; top: 58%; --w: clamp(80px, 9vw, 120px); --r: clamp(60px, 8vw, 105px); }
+  .hero-koi .k3 { left: 85%; top: 62%; --w: clamp(80px, 8vw, 110px); --r: clamp(55px, 7vw, 100px); }
+  @media (max-width: 720px) {
+    .hero-koi .k1 { left: 62%; top: 62%; --w: 26vw; --r: 15vw; }
+    .hero-koi .k2 { left: 36%; top: 64%; --w: 22vw; --r: 13.5vw; }
+    .hero-koi .k3 { left: 76%; top: 38%; --w: 16vw; --r: 9vw; }
+  }
+  .hero .wrap { position: relative; padding-block: clamp(56px, 11vw, 120px) clamp(96px, 14vw, 150px); }
+  .hero .kicker { font-size: 13px; letter-spacing: .14em; opacity: .85; margin-bottom: 18px; }
+  .hero h1 { font-size: clamp(34px, 7.4vw, 72px); letter-spacing: .02em; max-width: 12em; }
+  .hero h1 em { font-style: normal; color: #ff7b5f; }
+  .hero .sub { margin-top: 22px; max-width: 30em; font-size: clamp(15px, 2.2vw, 18px); opacity: .92; }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+  .badge {
+    font-size: 12.5px; font-weight: 700; padding: 6px 12px; border-radius: 999px;
+    border: 1px solid rgba(233,244,241,.35); background: rgba(7,42,44,.55); backdrop-filter: blur(2px);
+  }
+  .wave { position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: clamp(40px, 7vw, 84px); display: block; }
+  .wave path { fill: var(--bg); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .swim { animation: sway 9s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 50%; }
+    .swim.b { animation-duration: 12s; animation-delay: -4s; }
+    .swim.c { animation-duration: 15s; animation-delay: -8s; }
+    @keyframes sway { from { transform: translate(-14px, -4px) rotate(-2.2deg); } to { transform: translate(18px, 6px) rotate(2.6deg); } }
+    /* hero koi: a slow turn around each circle's centre, all counter-clockwise (reverse of the clockwise keyframes) */
+    .hero-koi .orbit { animation: circle 52s linear infinite reverse; }
+    .hero-koi .k2 .orbit { animation-duration: 42s; animation-delay: -14s; }
+    .hero-koi .k3 .orbit { animation-duration: 64s; animation-delay: -30s; }
+    @keyframes circle { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .ripple { animation: ripple 7s ease-out infinite; transform-box: fill-box; transform-origin: 50% 50%; }
+    .ripple.r2 { animation-delay: -3.5s; }
+    @keyframes ripple { from { transform: scale(.4); opacity: .55; } to { transform: scale(1.3); opacity: 0; } }
+  }
+
+  /* ---------- lead ---------- */
+  .lead { padding-block: clamp(40px, 7vw, 72px) clamp(24px, 4vw, 40px); }
+  .lead p { max-width: 36em; font-size: clamp(16px, 2.3vw, 19px); }
+  .lead p + p { margin-top: 1.1em; color: var(--muted); }
+  .lead strong { background: linear-gradient(transparent 62%, color-mix(in srgb, var(--accent) 24%, transparent) 62%); font-weight: 700; }
+
+  /* ---------- feature blocks ---------- */
+  .feature { padding-block: clamp(36px, 6vw, 64px); border-top: 1px solid var(--line); }
+  .feature .grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(28px, 6vw, 72px); align-items: center; }
+  .feature.rev .grid { grid-template-columns: auto minmax(0, 1fr); }
+  .feature.rev .copy { order: 2; }
+  .copy { min-width: 0; max-width: 34em; }
+  .copy h2 { font-size: clamp(25px, 4.4vw, 38px); margin-bottom: 18px; }
+  .copy p + p { margin-top: 1em; }
+  .copy .note { color: var(--muted); font-size: 14px; }
+  .points { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 10px; }
+  .points li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; align-items: start; }
+  .points svg { width: 22px; height: 22px; margin-top: 3px; color: var(--accent); }
+  .points b { font-weight: 700; }
+
+  .phone {
+    width: clamp(190px, 28vw, 270px); padding: 7px; border-radius: 32px; background: #0a1516;
+    box-shadow: 0 1px 0 rgba(255,255,255,.08) inset, 0 22px 40px -18px rgba(5, 25, 26, .55);
+  }
+  .phone img { display: block; width: 100%; height: auto; border-radius: 26px; aspect-ratio: 720 / 1280; background: var(--pond-deep); }
+  .phones { display: flex; gap: 16px; justify-content: center; }
+  .phones .phone { width: clamp(150px, 22vw, 230px); }
+  .phones .phone:nth-child(2) { margin-top: 36px; }
+  .cap { margin-top: 10px; font-size: 12.5px; color: var(--muted); text-align: center; max-width: 270px; }
+
+  /* grading chips */
+  .grades { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .grade { font-family: var(--font-display); font-weight: 800; font-size: 15px; padding: 5px 14px; border-radius: 6px; border: 1.5px solid var(--gold); color: var(--gold); }
+  .grade.top { background: var(--gold); color: var(--surface); }
+
+  /* ---------- small features ---------- */
+  .more { padding-block: clamp(36px, 6vw, 64px); border-top: 1px solid var(--line); }
+  .more h2 { font-size: clamp(25px, 4.4vw, 36px); margin-bottom: 26px; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 14px; }
+  .tile { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px 20px 22px; min-width: 0; }
+  .tile svg { width: 34px; height: 34px; color: var(--accent); margin-bottom: 12px; }
+  .tile h3 { font-size: 18px; margin-bottom: 6px; font-family: var(--font-body); font-weight: 700; }
+  .tile p { font-size: 14.5px; color: var(--muted); line-height: 1.75; }
+
+  /* ---------- for whom / steps ---------- */
+  .two { padding-block: clamp(36px, 6vw, 64px); border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: clamp(28px, 5vw, 56px); }
+  .two h2 { font-size: clamp(23px, 3.8vw, 31px); margin-bottom: 18px; }
+  .checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .checks li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; }
+  .checks svg { width: 22px; height: 22px; margin-top: 3px; color: var(--accent); }
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; counter-reset: s; }
+  .steps li { display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 14px; counter-increment: s; }
+  .steps li::before {
+    content: counter(s); width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center;
+    background: var(--accent); color: var(--accent-ink); font-family: var(--font-display); font-weight: 800; font-size: 18px;
+  }
+  .steps b { display: block; font-weight: 700; }
+  .steps span { color: var(--muted); font-size: 14.5px; }
+
+  /* ---------- closing ---------- */
+  .closing { background: var(--pond); color: var(--pond-ink); position: relative; overflow: hidden; margin-top: clamp(24px, 4vw, 48px); }
+  .closing .wrap { padding-block: clamp(56px, 9vw, 96px); position: relative; }
+  .closing h2 { font-size: clamp(28px, 5.4vw, 48px); max-width: 13em; }
+  .closing p { margin-top: 18px; max-width: 30em; opacity: .92; }
+  .cta { margin: 0; display: inline-flex; align-items: center; gap: 12px; padding: 14px 26px; border-radius: 12px; background: var(--accent); color: var(--accent-ink); font-weight: 700; font-size: 17px; text-decoration: none; cursor: pointer; }
+  /* Bottom bar, always visible: the start button and the "don't show again" checkbox on one line,
+     centered vertically in the band. On a phone with a navigation bar (edge-to-edge), the band extends under it
+     (--safe-bottom = the bar height, set by the app / env()), and the content stays centered in the whole band. */
+  :root { --bar-h: 64px; --safe-bottom: env(safe-area-inset-bottom, 0px); }
+  .bar {
+    position: fixed; z-index: 50; left: 0; right: 0; bottom: 0;
+    box-sizing: border-box; height: calc(var(--bar-h) + var(--safe-bottom));
+    display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: nowrap;
+    padding: 0 max(12px, env(safe-area-inset-right, 0px)) 0 max(12px, env(safe-area-inset-left, 0px));
+    background: var(--pond); color: var(--pond-ink); border-top: 1px solid rgba(255, 255, 255, .14);
+    box-shadow: 0 -2px 12px rgba(0, 0, 0, .3);
+  }
+  .bar .cta { margin: 0; padding: 10px 18px; border-radius: 999px; font-size: 15px; line-height: 1.4; white-space: nowrap; }
+  .bar .skip { line-height: 1.2; }
+  /* Shown only while the page is not scrolled to the bottom; a tap scrolls to the bottom at 3240 px per second on average (ease-in-out). */
+  .down {
+    position: fixed; z-index: 49; right: max(14px, env(safe-area-inset-right, 0px));
+    bottom: calc(var(--bar-h) + var(--safe-bottom) + 14px);
+    width: 46px; height: 46px; padding: 0; border: 0; border-radius: 50%; cursor: pointer;
+    display: grid; place-items: center; background: var(--accent); color: var(--accent-ink);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, .35);
+  }
+  .down[hidden] { display: none; }
+  .down svg { width: 24px; height: 24px; }
+  .skip { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 13px; white-space: nowrap; opacity: .92; cursor: pointer; width: fit-content; }
+  .skip input { width: 20px; height: 20px; margin: 0; accent-color: var(--accent); }
+  /* the checkbox exists only inside the app (the script un-hides it when window.KoiApp is present); in a browser it stays hidden, even without the host page's [hidden] rule */
+  .skip[hidden] { display: none; }
+  .closing .scene { position: absolute; right: -40px; bottom: -30px; width: min(70%, 520px); opacity: .9; }
+  .fine { padding-block: 22px 8px; font-size: 12.5px; color: var(--muted); }
+  .legal { padding-block: 0 calc(40px + var(--bar-h) + var(--safe-bottom)); font-size: 12.5px; }
+  .legal a { color: var(--muted); text-decoration: underline; }
+
+  @media (max-width: 720px) {
+    .feature .grid, .feature.rev .grid { grid-template-columns: minmax(0, 1fr); }
+    .feature.rev .copy { order: 0; }
+    .feature .phone-col { justify-self: center; }
+    .phones .phone:nth-child(2) { margin-top: 24px; }
+    .closing .scene { opacity: .35; }
+  }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+  /* ---------- language selector (top right of the hero) ---------- */
+  .lang {
+    position: absolute; z-index: 5; top: 14px; right: max(12px, env(safe-area-inset-right, 0px));
+    display: flex; align-items: center; gap: 6px; padding: 3px 6px 3px 11px; border-radius: 999px;
+    border: 1px solid rgba(233, 244, 241, .4); background: rgba(7, 42, 44, .6); color: var(--pond-ink); backdrop-filter: blur(2px);
+  }
+  .lang svg { width: 18px; height: 18px; flex: none; }
+  .lang select {
+    -webkit-appearance: none; appearance: none; border: 0; background: transparent; color: inherit;
+    font: inherit; font-size: 13px; font-weight: 700; line-height: 1.4; padding: 7px 6px; max-width: 46vw; cursor: pointer;
+  }
+  .lang select option { color: #10292b; background: #fff; }
+  /* other languages: the Japanese web fonts do not cover them, so use the system fonts (the browser picks the script from lang) */
+  html:not([lang="ja"]) {
+    --font-display: "Shippori Mincho B1", Georgia, "Noto Serif", serif;
+    --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  }
+  /* letter-spacing breaks the joining of Arabic-script letters */
+  html[dir="rtl"] * { letter-spacing: 0 !important; }
+</style>
+
+<!-- koi images (img/koi_*.png): transparent-background renders from the app's own koi drawing code; head faces right -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="pad" viewBox="-50 -50 100 100">
+      <path d="M0,0 L44,-14 A46,46 0 1 1 0,-46 Z" fill="var(--pad)" transform="rotate(30)"/>
+    </symbol>
+  </defs>
+</svg>
+
+
+<header class="hero">
+  <div class="lang">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19"/><path d="M12 2.5c2.6 2.6 4 5.9 4 9.5s-1.4 6.9-4 9.5c-2.6-2.6-4-5.9-4-9.5s1.4-6.9 4-9.5z"/></svg>
+    <select id="lang" aria-label="Language"></select>
+  </div>
+  <svg class="scene" viewBox="0 0 1000 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <radialGradient id="glow" cx="72%" cy="38%" r="60%"><stop offset="0" stop-color="#1f6a68" stop-opacity=".75"/><stop offset="1" stop-color="#0b3b3d" stop-opacity="0"/></radialGradient>
+    </defs>
+    <rect width="1000" height="560" fill="url(#glow)"/>
+    <g fill="none" stroke="#9fd8cf" stroke-width="1.4">
+      <circle class="ripple" cx="780" cy="190" r="120" opacity=".3"/>
+      <circle class="ripple r2" cx="780" cy="190" r="120" opacity=".3"/>
+      <circle class="ripple" cx="560" cy="400" r="90" opacity=".25"/>
+    </g>
+    <g style="--pad:#2f7a58;opacity:.9">
+      <use href="#pad" x="860" y="420" width="150" height="150" transform="rotate(14 935 495)"/>
+      <use href="#pad" x="900" y="330" width="90" height="90" transform="rotate(-40 945 375)" style="--pad:#3b8c64"/>
+      <use href="#pad" x="30" y="40" width="130" height="130" transform="rotate(70 95 105)" style="--pad:#2a6f50"/>
+    </g>
+  </svg>
+  <!-- hero koi: HTML images placed by percentages (not inside the cropped SVG), so they always stay inside the hero at any width -->
+  <div class="hero-koi" aria-hidden="true">
+    <div class="k k1"><div class="orbit"><img class="fish" src="img/koi_kohaku.png" alt=""></div></div>
+    <div class="k k2"><div class="orbit"><img class="fish" src="img/koi_tancho.png" alt=""></div></div>
+    <div class="k k3"><div class="orbit"><img class="fish" src="img/koi_ogon.png" alt=""></div></div>
+  </div>
+  <div class="wrap">
+    <p class="kicker" data-i18n="kicker">錦鯉ライブ壁紙アプリ「鯉ライフ」</p>
+    <h1 data-i18n="h1">スマホの中に、<br>小さな<em>池</em>をひとつ。</h1>
+    <p class="sub" data-i18n="sub">ホームを開くたび、鯉が泳いでいる。タップすればエサを求めて集まり、放っておいても、少しずつ大きくなる。</p>
+    <div class="badges">
+      <span class="badge" data-i18n="b1">ライブ壁紙になる池</span>
+      <span class="badge" data-i18n="b2">54品種の図鑑</span>
+      <span class="badge" data-i18n="b3">22の言語に対応</span>
+    </div>
+  </div>
+  <svg class="wave" viewBox="0 0 1000 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0,48 C120,12 240,8 360,36 C480,64 600,70 720,40 C820,16 920,18 1000,44 L1000,80 L0,80 Z"/></svg>
+</header>
+
+<main>
+  <section class="wrap lead">
+    <p data-i18n="lead1"><strong>鯉ライフは、錦鯉を買って、育てて、眺める</strong>、癒やし系の育成アプリです。つくった池は、そのままライブ壁紙にできます。</p>
+    <p data-i18n="lead2">忙しい日も、鯉は静かに泳いでいます。ちょっと手が空いたら、エサをあげて、成長を確かめて、お気に入りの一匹を探す。そのくらいの距離感で続けられます。</p>
+  </section>
+
+  <section class="feature">
+    <div class="wrap"><div class="grid">
+      <div class="copy">
+        <div class="eyebrow" data-i18n="f1_eye">ライブ壁紙</div>
+        <h2 data-i18n="f1_h">ホーム画面が、水の上になる。</h2>
+        <p data-i18n="f1_p1">お気に入りの池は、ライブ壁紙に設定できます。画面を軽くタップすると、エサが水面に落ちて、鯉たちがゆっくり集まってきます。</p>
+        <p data-i18n="f1_p2">エサやりには、色揚げの効果があります。池の鯉全体の発色と、模様のキワが、あげるたびに少しずつ冴えていきます。食べた鯉だけでなく、池のみんなに効きます。</p>
+      </div>
+      <div class="phone-col">
+        <div class="phones">
+          <div class="phone"><img src="img/swim.jpg" alt="池を上から見た画面。睡蓮の葉と石のあいだを、錦鯉が泳いでいる" data-i18n-alt="f1_alt1" loading="lazy"></div>
+          <div class="phone"><img src="img/feed.jpg" alt="タップで落ちたエサに、鯉が寄ってくる様子" data-i18n-alt="f1_alt2" loading="lazy"></div>
+        </div>
+        <p class="cap" data-i18n="f1_cap">タップで撒いたエサに、鯉が寄ってくる。</p>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="feature rev">
+    <div class="wrap"><div class="grid">
+      <div class="phone-col">
+        <div class="phone"><img src="img/shop.jpg" alt="錦鯉ショップの画面。鯉のカードが並び、年齢・体長・格付け・値段が見える" data-i18n-alt="f2_alt" loading="lazy"></div>
+      </div>
+      <div class="copy">
+        <div class="eyebrow" data-i18n="f2_eye">ショップ</div>
+        <h2 data-i18n="f2_h">最初の一匹は、ショップで。</h2>
+        <p data-i18n="f2_p">初期所持金は50万pt。ショップに並ぶ鯉は、年齢も体長も模様もさまざまです。気に入った一匹を選んで、池に迎えましょう。</p>
+        <ul class="points">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><span data-i18n="f2_li1"><b>店名は、いる場所の町名から。</b>「鯉ショップ○○店」のように付き、その日の注目品種も、その町で決まります。位置は、お店を決めることと、天気に合わせることに使います（許可しなければ、端末の地域設定の国のお店になります）。周りのお店と、その注目品種は、右上「⋮」メニューの「鯉ショップマップ」で、地図で確かめられます。</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14-5.3L20 9"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-14 5.3L4 15"/><path d="M4 20v-5h5"/></svg><span data-i18n="f2_li2"><b>店ごとに、得意な品種がある。</b>品揃えは「更新」で入れ替えられます（1日の無料回数あり）。</span></li>
+        </ul>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="feature">
+    <div class="wrap"><div class="grid">
+      <div class="copy">
+        <div class="eyebrow" data-i18n="f3_eye">目利き</div>
+        <h2 data-i18n="f3_h">鯉にも、目利きの楽しさがある。</h2>
+        <p data-i18n="f3_p">どの鯉にも、体型・模様の配り・キワの切れ・鮮やかさの4つの評価があります。総合点で格付けされ、評価は売値にそのまま響きます。</p>
+        <div class="grades" aria-label="格付けの段階" data-i18n-aria-label="f3_aria"><span class="grade top" data-i18n="g1">特品</span><span class="grade" data-i18n="g2">優品</span><span class="grade" data-i18n="g3">良品</span><span class="grade" data-i18n="g4">並</span></div>
+        <p class="note" style="margin-top:18px" data-i18n="f3_note">同じ紅白でも、模様の出方ひとつで評価はまるで違います。育てるうちに評価が変わるのも見どころです。</p>
+      </div>
+      <div class="phone-col">
+        <div class="phone"><img src="img/card.jpg" alt="鯉のステータス。評価の棒グラフ、格付け、売値が表示されている" data-i18n-alt="f3_alt" loading="lazy"></div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="feature rev">
+    <div class="wrap"><div class="grid">
+      <div class="phone-col">
+        <div class="phones">
+          <div class="phone"><img src="img/pond.jpg" alt="池の画面。水質の印、餌代、電気代と、鯉の一覧" data-i18n-alt="f4_alt1" loading="lazy"></div>
+          <div class="phone"><img src="img/pump.jpg" alt="水流ポンプをオフ・低・中・高から選ぶ画面" data-i18n-alt="f4_alt2" loading="lazy"></div>
+        </div>
+        <p class="cap" data-i18n="f4_cap">池の状態と、水流ポンプの切り替え。</p>
+      </div>
+      <div class="copy">
+        <div class="eyebrow" data-i18n="f4_eye">育てる</div>
+        <h2 data-i18n="f4_h">育てるほど、池は“生きもの”になる。</h2>
+        <p data-i18n="f4_p">鯉は年を重ねて大きくなり、やがて寿命を迎えます。時間の進み方は池ごとに変えられて、標準では現実の1日でアプリ内の30日が過ぎます。</p>
+        <ul class="points">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.2 6 10.5a6 6 0 0 1-12 0C6 9.2 12 3 12 3z"/></svg><span data-i18n="f4_li1"><b>水質を保つ。</b>鯉は大きいほど水を汚します。水質が悪くなると、成長が遅れ、繁殖しにくくなり、寿命も縮みます。</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 3a9 9 0 0 1 9 9"/><path d="M12 21a9 9 0 0 1-9-9"/></svg><span data-i18n="f4_li2"><b>水流ポンプで守る。</b>オフ・低・中・高から選べます。ただし電気代がかかるので、鯉の数との相談です。</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.9c0 5.4-7.5 10-7.5 10z"/></svg><span data-i18n="f4_li3"><b>子鯉が生まれる。</b>5月・6月の繁殖期にオスとメスがそろえば、新しい鯉が誕生します。</span></li>
+        </ul>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="feature">
+    <div class="wrap"><div class="grid">
+      <div class="copy">
+        <div class="eyebrow" data-i18n="f5_eye">図鑑</div>
+        <h2 data-i18n="f5_h">54品種、集めきれるかな。</h2>
+        <p data-i18n="f5_p1">手に入れた品種は、品種コレクションに登録されます。収集率は画面の上に出て、まだ出会っていない品種はシルエットのまま。レア度は星で示されます。</p>
+        <p data-i18n="f5_p2">紅白、大正三色、昭和三色の御三家から、プラチナ黄金、浅黄、茶鯉まで。次はどの品種に会えるでしょう。</p>
+      </div>
+      <div class="phone-col">
+        <div class="phone"><img src="img/collection.jpg" alt="品種コレクション。収集率4/54。入手した品種はカラー、未入手はシルエット" data-i18n-alt="f5_alt" loading="lazy"></div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="wrap more">
+    <h2 data-i18n="more_h">まだまだ、楽しみがあります。</h2>
+    <div class="tiles">
+      <div class="tile"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="12" height="9" rx="2"/><rect x="17" y="5" width="12" height="9" rx="2"/><rect x="3" y="18" width="12" height="9" rx="2"/><path d="M23 19v7M19.5 22.5h7"/></svg><h3 data-i18n="t1h">池は、増やせる</h3><p data-i18n="t1p">池をつくって、鯉の顔ぶれを分けられます。池ごとに時間の進み方も、ポンプの設定も別です。</p></div>
+      <div class="tile"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 22c4-6 8-6 11 0s7 6 11 0"/><circle cx="23" cy="9" r="3.5"/><path d="M5 27h22"/></svg><h3 data-i18n="t2h">見た目を整える</h3><p data-i18n="t2p">背景は、水底・水中の障害物・水面の浮遊物・枝の4つの層ごとに、画風のセットから選べます。天気と明るさは、現実の天気と時刻に合わせることも、自分で決めることもできます。</p></div>
+      <div class="tile"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="12" width="24" height="15" rx="2"/><path d="M16 12v15M4 18h24"/><path d="M16 12c-3-6-8-5-7-2s5 2 7 2zM16 12c3-6 8-5 7-2s-5 2-7 2z"/></svg><h3 data-i18n="t3h">毎日のボーナス</h3><p data-i18n="t3p">1日1回もらえるボーナスで、所持金を少しずつ補えます。広告を見て増やす方法もあります。</p></div>
+      <div class="tile"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="19" r="8"/><path d="M11 3h4l2 8M21 3h-4l-2 8"/><path d="M16 15v8M13 19h6"/></svg><h3 data-i18n="t4h">ランキングで、歴代の記録を</h3><p data-i18n="t4p">大きさ、長寿、ひれの長さ、ふくよかさ、スリムさ、売値、世代。育てた鯉の記録が、7つの項目で並びます。国内や世界の記録も見られます（見るときに、記録を匿名で送る確認があります）。</p></div>
+      <div class="tile"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="4" width="18" height="24" rx="2"/><path d="M12 10h8M12 15h8M12 20h5"/></svg><h3 data-i18n="t5h">知恵袋を集める</h3><p data-i18n="t5p">池や鯉に起きた出来事で、錦鯉の文化や目利き、育て方の知恵が手に入ります。まだの知恵は、手がかりだけが見えています。</p></div>
+      <div class="tile"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="7" r="2"/><circle cx="16" cy="16" r="2"/><circle cx="16" cy="25" r="2"/></svg><h3 data-i18n="t6h">「⋮」メニューで、すぐ移動</h3><p data-i18n="t6p">右上の「⋮」から、設定・品種コレクション・ランキング・知恵袋・鯉ショップマップ・使い方・このアプリについて、へ移れます。どの画面の右上にも「⋮」があり、いま開いている項目は色が変わります。「←」で前の画面へ戻れます。</p></div>
+    </div>
+  </section>
+
+  <section class="wrap two">
+    <div>
+      <h2 data-i18n="two_h1">こんな方に、おすすめです。</h2>
+      <ul class="checks">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-7"/></svg><span data-i18n="c1">画面を開くたび、ちょっと癒やされたい</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-7"/></svg><span data-i18n="c2">育てて、集めて、ゆっくり育成するのが好き</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-7"/></svg><span data-i18n="c3">池のある暮らしや、錦鯉に憧れている</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-7"/></svg><span data-i18n="c4">すき間時間に、気軽に遊べるゲームがいい</span></li>
+      </ul>
+    </div>
+    <div>
+      <h2 data-i18n="two_h2">はじめかた</h2>
+      <ol class="steps">
+        <li><div><b data-i18n="s1b">アプリを入れて、ショップへ</b><span data-i18n="s1s">初期所持金は50万pt。最初の池は、あらかじめ用意されています。</span></div></li>
+        <li><div><b data-i18n="s2b">気に入った鯉を迎える</b><span data-i18n="s2s">評価と値段を見比べて、池に入れましょう。</span></div></li>
+        <li><div><b data-i18n="s3b">池を、ライブ壁紙に</b><span data-i18n="s3s">お気に入りの池をライブ壁紙に設定して、ホーム画面で眺めます。</span></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="closing">
+    <svg class="scene" viewBox="0 0 520 300" aria-hidden="true">
+      <g class="ripples" fill="none" stroke="#9fd8cf" stroke-width="1.3"><circle cx="330" cy="150" r="110" opacity=".25"/><circle cx="330" cy="150" r="70" opacity=".3"/></g>
+      <g transform="translate(150 190) rotate(-12)"><g class="swim"><image href="img/koi_sanke.png" width="260" height="116"/></g></g>
+      <g transform="translate(300 70) rotate(18)"><g class="swim b"><image href="img/koi_ogon.png" width="190" height="84"/></g></g>
+    </svg>
+    <div class="wrap">
+      <h2 data-i18n="close_h">今夜は、池の水面を眺めに。</h2>
+      <p data-i18n="close_p">1匹目の鯉が池に入った瞬間から、画面の向こうの時間が動き始めます。鯉ライフで、ゆっくり育つ池を、はじめませんか。</p>
+    </div>
+  </section>
+
+  <div class="wrap fine" data-i18n="fine">※ 画面は開発中のビルドで、表示や数値は変わることがあります。記事中の価格・数値はアプリ内のポイント（pt）です。</div>
+  <div class="wrap legal"><a id="privacy" href="https://taka84104a.github.io/koi-life-privacy/ja.html" data-i18n="privacy" target="_blank" rel="noopener">プライバシーポリシー</a></div>
+</main>
+
+<!-- On the web the start button is a Google Play link. Inside the Android app (which injects window.KoiApp) it closes the intro, and the "don't show again" checkbox appears. -->
+<div class="bar" id="bar">
+  <a class="cta" id="start" href="https://play.google.com/store/apps/details?id=com.taka84104a.nishikigoi"><span data-i18n="start">鯉ライフを始める</span></a>
+  <label class="skip" id="skip" hidden><input type="checkbox" id="skipBox"><span data-i18n="skip">次回以降表示しない</span></label>
+</div>
+<button class="down" id="down" type="button" aria-label="ページの下へ移動" data-i18n-aria-label="down_aria" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+<script>
+  (function () {
+    // ---- Language (the Japanese text is in the HTML itself; other languages are loaded from i18n/<code>.js when chosen) ----
+    var LANGS = [['ja', '日本語'], ['en', 'English'], ['zh-CN', '简体中文'], ['zh-TW', '繁體中文'], ['ko', '한국어'], ['es', 'Español'],
+      ['fr', 'Français'], ['de', 'Deutsch'], ['it', 'Italiano'], ['pt-BR', 'Português (Brasil)'], ['ru', 'Русский'], ['tr', 'Türkçe'],
+      ['in', 'Bahasa Indonesia'], ['ms', 'Bahasa Melayu'], ['vi', 'Tiếng Việt'], ['th', 'ไทย'], ['ar', 'العربية'], ['fa', 'فارسی'],
+      ['ur', 'اردو'], ['hi', 'हिन्दी'], ['bn', 'বাংলা'], ['my', 'မြန်မာ']];
+    var RTL = { ar: 1, fa: 1, ur: 1 };
+    var HTML_LANG = { 'in': 'id' };
+    var sel = document.getElementById('lang');
+    var jaTitle = document.title;
+    var nodes = Array.prototype.slice.call(document.querySelectorAll('[data-i18n],[data-i18n-alt],[data-i18n-aria-label]'));
+    nodes.forEach(function (el) {
+      el._ja = { html: el.getAttribute('data-i18n') ? el.innerHTML : null, alt: el.getAttribute('alt'), aria: el.getAttribute('aria-label') };
+    });
+    LANGS.forEach(function (l) { var o = document.createElement('option'); o.value = l[0]; o.textContent = l[1]; sel.appendChild(o); });
+    function norm(tag) {
+      var l = String(tag || '').toLowerCase();
+      if (l === 'zh-tw' || l === 'zh-hk' || l === 'zh-mo' || l.indexOf('zh-hant') === 0) return 'zh-TW';
+      if (l.indexOf('zh') === 0) return 'zh-CN';
+      var p = l.split('-')[0];
+      if (p === 'id') return 'in';
+      if (p === 'pt') return 'pt-BR';
+      for (var i = 0; i < LANGS.length; i++) if (LANGS[i][0].toLowerCase() === p) return LANGS[i][0];
+      return null;
+    }
+    function isKnown(c) { return LANGS.some(function (l) { return l[0] === c; }); }
+    function initial() {
+      var saved = null;
+      try { saved = localStorage.getItem('koi_lang'); } catch (e) {}
+      if (saved && isKnown(saved)) return saved;
+      var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
+      for (var i = 0; i < list.length; i++) { var c = norm(list[i]); if (c) return c; }
+      return 'en'; // not a supported language: English
+    }
+    var current = null;
+    function apply(code, dict) {
+      var root = document.documentElement;
+      root.setAttribute('lang', HTML_LANG[code] || code);
+      if (RTL[code]) root.setAttribute('dir', 'rtl'); else root.removeAttribute('dir');
+      nodes.forEach(function (el) {
+        var k, v;
+        if (el._ja.html !== null) { k = el.getAttribute('data-i18n'); v = dict ? dict[k] : el._ja.html; if (v != null) el.innerHTML = v; }
+        if (el._ja.alt !== null) { k = el.getAttribute('data-i18n-alt'); v = dict ? dict[k] : el._ja.alt; if (v != null) el.setAttribute('alt', v); }
+        if (el._ja.aria !== null) { k = el.getAttribute('data-i18n-aria-label'); v = dict ? dict[k] : el._ja.aria; if (v != null) el.setAttribute('aria-label', v); }
+      });
+      document.title = code === 'ja' ? jaTitle : 'Koi Life';
+      // The privacy policy exists in Japanese and English: Japanese for ja, English for every other language.
+      document.getElementById('privacy').href = 'https://taka84104a.github.io/koi-life-privacy/' + (code === 'ja' ? 'ja' : 'en') + '.html';
+    }
+    function setLang(code, save) {
+      current = code;
+      sel.value = code;
+      if (save) { try { localStorage.setItem('koi_lang', code); } catch (e) {} }
+      if (code === 'ja') { apply('ja', null); return; }
+      var tbl = window.KOI_I18N = window.KOI_I18N || {};
+      if (tbl[code]) { apply(code, tbl[code]); return; }
+      var s = document.createElement('script');
+      s.src = 'i18n/' + code + '.js';
+      s.onload = function () { if (current === code && tbl[code]) apply(code, tbl[code]); };
+      document.head.appendChild(s); // on failure the page stays as it is
+    }
+    sel.addEventListener('change', function () { setLang(sel.value, true); });
+    var first = initial();
+    sel.value = first;
+    if (first !== 'ja') setLang(first, false);
+
+    // Inside the app: the start button closes the intro; the checkbox saves "don't show again".
+    var app = window.KoiApp;
+    if (app) {
+      var skip = document.getElementById('skip');
+      var box = document.getElementById('skipBox');
+      box.checked = !!app.getHide();
+      skip.hidden = false;
+      box.addEventListener('change', function () { app.setHide(box.checked); });
+      var start = document.getElementById('start');
+      start.removeAttribute('href');
+      start.setAttribute('role', 'button');
+      start.addEventListener('click', function () { app.start(); });
+    }
+    // Scroll-down button: shown while the page is not at the bottom; a tap scrolls to the bottom at 3240 px per second on average (ease-in-out).
+    var down = document.getElementById('down');
+    function atBottom() {
+      var el = document.documentElement;
+      return window.scrollY + window.innerHeight >= el.scrollHeight - 24;
+    }
+    function update() { down.hidden = atBottom(); }
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    window.addEventListener('load', update);
+    update();
+    down.addEventListener('click', function () {
+      var from = window.scrollY;
+      var to = document.documentElement.scrollHeight - window.innerHeight;
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce || to <= from) { window.scrollTo(0, to); return; }
+      var SPEED = 3240; // px per second on average (3x 1080); the time is distance / SPEED
+      var t0 = null, dur = (to - from) / SPEED * 1000;
+      function step(t) {
+        if (t0 === null) t0 = t;
+        var p = Math.min(1, (t - t0) / dur);
+        var e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2; // ease-in-out (cubic)
+        window.scrollTo(0, from + (to - from) * e);
+        if (p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+  })();
+</script>
