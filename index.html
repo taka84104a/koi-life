@@ -170,6 +170,7 @@
   .video h2 { font-size: clamp(23px, 3.8vw, 31px); margin-bottom: 18px; }
   .video video { display: block; margin: 0 auto; width: min(100%, 320px); aspect-ratio: 9 / 16; border-radius: 24px; background: var(--pond-deep); box-shadow: 0 22px 40px -18px rgba(5, 25, 26, .55); }
   .video .cap { max-width: none; }
+  .video video.wide { width: min(100%, 720px); aspect-ratio: 16 / 9; border-radius: 16px; margin-top: 32px; }
   .faq { padding-block: clamp(36px, 6vw, 64px); border-top: 1px solid var(--line); }
   .faq h2 { font-size: clamp(23px, 3.8vw, 31px); margin-bottom: 18px; }
   .qa { display: grid; gap: 10px; max-width: 46em; }
@@ -311,6 +312,7 @@
     <h2 data-i18n="v_h">40秒で、鯉ライフ。</h2>
     <video id="promo" controls playsinline preload="none" poster="img/feed.jpg"><source src="video/promo_short.mp4" type="video/mp4"></video>
     <p class="cap" data-i18n="v_cap">音が出ます。画面は開発中のビルドです。</p>
+    <video id="promoStore" class="wide" controls playsinline preload="metadata"><source src="video/promo_play.mp4" type="video/mp4"></video>
   </section>
 
   <section class="feature">
@@ -512,10 +514,12 @@
       // The privacy policy exists in Japanese and English: Japanese for ja, English for every other language.
       document.getElementById('privacy').href = 'https://taka84104a.github.io/koi-life-privacy/' + (code === 'ja' ? 'ja' : 'en') + '.html';
       // Intro video: Japanese (narrated) for ja, English captions for every other language.
-      var pv = document.getElementById('promo');
-      var ps = pv && pv.querySelector('source');
-      var want = code === 'ja' ? 'video/promo_short.mp4' : 'video/promo_short_en.mp4';
-      if (ps && ps.getAttribute('src') !== want) { ps.setAttribute('src', want); pv.load(); }
+      [['promo', 'promo_short'], ['promoStore', 'promo_play']].forEach(function (pair) {
+        var pv = document.getElementById(pair[0]);
+        var ps = pv && pv.querySelector('source');
+        var want = 'video/' + pair[1] + (code === 'ja' ? '' : '_en') + '.mp4';
+        if (ps && ps.getAttribute('src') !== want) { ps.setAttribute('src', want); pv.load(); }
+      });
     }
     function setLang(code, save) {
       current = code;
