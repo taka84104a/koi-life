@@ -51,7 +51,7 @@
   privacy: "Politique de confidentialité",
   start: "Commencer Koi Life", skip: "Ne plus afficher", down_aria: "Aller en bas de la page",
   b4: "Aucun achat intégré",
-  v_h: "Koi Life en 40 secondes.",
+  v_h: "Koi Life en 30 secondes.",
   v_cap: "Avec le son. Les écrans proviennent d’une version en développement.",
   f2_li3: "<b>Les boutiques proches, sur une carte.</b> Dans « Carte des boutiques de koï », au menu « ⋮ » en haut à droite, vous voyez les boutiques proches et leurs variétés à l’honneur.",
   f2_note: "La position sert uniquement à choisir la boutique et à adapter la météo. Vous pouvez jouer sans l’autoriser (vous avez alors une boutique du pays correspondant à la région de votre appareil).",

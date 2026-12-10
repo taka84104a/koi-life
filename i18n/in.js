@@ -51,7 +51,7 @@
   privacy: "Kebijakan Privasi",
   start: "Mulai Koi Life", skip: "Jangan tampilkan lagi", down_aria: "Ke bagian bawah halaman",
   b4: "Tanpa pembelian dalam aplikasi",
-  v_h: "Koi Life dalam 40 detik.",
+  v_h: "Koi Life dalam 30 detik.",
   v_cap: "Diputar dengan suara. Layar diambil dari versi yang sedang dikembangkan.",
   f2_li3: "<b>Toko di sekitar, di peta.</b> Di “Peta toko koi” pada menu “⋮” kanan atas, kamu bisa melihat toko di sekitar dan varietas unggulannya.",
   f2_note: "Lokasi hanya dipakai untuk menentukan toko dan menyesuaikan cuaca. Kamu tetap bisa bermain tanpa mengizinkannya (kamu lalu mendapat toko negara sesuai pengaturan wilayah perangkat).",

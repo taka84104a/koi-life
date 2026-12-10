@@ -51,7 +51,7 @@
   privacy: "Gizlilik Politikası",
   start: "Koi Life’ı başlat", skip: "Bir daha gösterme", down_aria: "Sayfanın en altına git",
   b4: "Uygulama içi satın alma yok",
-  v_h: "40 saniyede Koi Life.",
+  v_h: "30 saniyede Koi Life.",
   v_cap: "Sesli oynatılır. Ekranlar geliştirme aşamasındaki bir sürümden alınmıştır.",
   f2_li3: "<b>Yakındaki mağazalar haritada.</b> Sağ üstteki “⋮” menüsündeki “Koi mağazası haritası” bölümünde yakındaki mağazaları ve öne çıkan çeşitlerini görebilirsiniz.",
   f2_note: "Konum yalnızca mağazayı belirlemek ve havayı eşleştirmek için kullanılır. İzin vermeden de oynayabilirsiniz (o zaman cihazınızın bölge ayarındaki ülkenin mağazası olur).",

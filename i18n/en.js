@@ -51,7 +51,7 @@
   privacy: "Privacy Policy",
   start: "Start Koi Life", skip: "Don't show next time", down_aria: "Scroll to the bottom of the page",
   b4: "No in-app purchases",
-  v_h: "Koi Life in 40 seconds.",
+  v_h: "Koi Life in 30 seconds.",
   v_cap: "Plays with sound. Screens are from a build in development.",
   f2_li3: "<b>Nearby shops, on a map.</b> Under “Koi shop map” in the “⋮” menu at the top right, you can check nearby shops and their featured varieties.",
   f2_note: "Your location is used only to choose the shop and to match the weather. You can play without allowing it (you then get a shop for the country in your device's region setting).",
