@@ -511,6 +511,11 @@
       document.title = code === 'ja' ? jaTitle : 'Koi Life';
       // The privacy policy exists in Japanese and English: Japanese for ja, English for every other language.
       document.getElementById('privacy').href = 'https://taka84104a.github.io/koi-life-privacy/' + (code === 'ja' ? 'ja' : 'en') + '.html';
+      // Intro video: Japanese (narrated) for ja, English captions for every other language.
+      var pv = document.getElementById('promo');
+      var ps = pv && pv.querySelector('source');
+      var want = code === 'ja' ? 'video/promo_short.mp4' : 'video/promo_short_en.mp4';
+      if (ps && ps.getAttribute('src') !== want) { ps.setAttribute('src', want); pv.load(); }
     }
     function setLang(code, save) {
       current = code;
