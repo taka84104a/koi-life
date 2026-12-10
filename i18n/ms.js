@@ -51,7 +51,7 @@
   privacy: "Dasar Privasi",
   start: "Mulakan Koi Life", skip: "Jangan tunjuk lagi", down_aria: "Pergi ke bahagian bawah halaman",
   b4: "Tiada pembelian dalam aplikasi",
-  v_h: "Koi Life dalam 30 saat.",
+  v_h: "Koi Life dalam 40 saat.",
   v_cap: "Dimainkan dengan bunyi. Skrin diambil daripada versi yang sedang dibangunkan.",
   f2_li3: "<b>Kedai berdekatan, pada peta.</b> Di bawah “Peta kedai koi” dalam menu “⋮” di kanan atas, anda boleh melihat kedai berdekatan dan varieti pilihannya.",
   f2_note: "Lokasi hanya digunakan untuk menentukan kedai dan menyesuaikan cuaca. Anda masih boleh bermain tanpa membenarkannya (anda kemudian mendapat kedai negara mengikut tetapan wilayah peranti).",

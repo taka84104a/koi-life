@@ -51,7 +51,7 @@
   privacy: "Datenschutzerklärung",
   start: "Koi Life starten", skip: "Nächstes Mal nicht anzeigen", down_aria: "Zum Seitenende springen",
   b4: "Keine In-App-Käufe",
-  v_h: "Koi Life in 30 Sekunden.",
+  v_h: "Koi Life in 40 Sekunden.",
   v_cap: "Mit Ton. Die Bildschirme stammen aus einem Entwicklungsstand.",
   f2_li3: "<b>Shops in der Nähe, auf einer Karte.</b> Unter „Koi-Shop-Karte“ im „⋮“-Menü oben rechts siehst du Shops in der Nähe und ihre Sorten des Tages.",
   f2_note: "Dein Standort dient nur dazu, den Shop zu bestimmen und das Wetter anzupassen. Du kannst auch ohne Erlaubnis spielen (dann bekommst du einen Shop des Landes aus der Regionseinstellung deines Geräts).",

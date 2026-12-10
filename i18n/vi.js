@@ -51,7 +51,7 @@
   privacy: "Chính sách quyền riêng tư",
   start: "Bắt đầu Koi Life", skip: "Không hiện lại lần sau", down_aria: "Chuyển đến cuối trang",
   b4: "Không mua hàng trong ứng dụng",
-  v_h: "Koi Life trong 30 giây.",
+  v_h: "Koi Life trong 40 giây.",
   v_cap: "Phát có âm thanh. Màn hình lấy từ bản đang phát triển.",
   f2_li3: "<b>Cửa hàng gần đó, trên bản đồ.</b> Tại “Bản đồ cửa hàng cá koi” trong menu “⋮” ở góc trên bên phải, bạn xem được các cửa hàng gần đó và giống cá nổi bật của chúng.",
   f2_note: "Vị trí chỉ được dùng để chọn cửa hàng và khớp với thời tiết. Bạn vẫn chơi được nếu không cho phép (khi đó bạn sẽ có cửa hàng của quốc gia trong cài đặt khu vực của thiết bị).",

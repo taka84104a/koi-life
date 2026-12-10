@@ -51,7 +51,7 @@
   privacy: "Política de Privacidade",
   start: "Começar o Koi Life", skip: "Não mostrar da próxima vez", down_aria: "Ir para o fim da página",
   b4: "Sem compras no app",
-  v_h: "Koi Life em 30 segundos.",
+  v_h: "Koi Life em 40 segundos.",
   v_cap: "Toca com som. As telas são de uma versão em desenvolvimento.",
   f2_li3: "<b>As lojas próximas, num mapa.</b> Em “Mapa das lojas de koi”, no menu “⋮” no canto superior direito, você vê as lojas próximas e suas variedades em destaque.",
   f2_note: "A localização serve só para escolher a loja e combinar com o clima. Dá para jogar sem permitir (aí você fica com uma loja do país da região configurada no aparelho).",
