@@ -1,4 +1,9 @@
+<meta charset="utf-8">
 <title>鯉ライフ</title>
+<meta name="description" content="錦鯉を買って、育てて、眺める。つくった池は、そのままライブ壁紙に。アプリ内課金なしの、癒やし系の錦鯉育成アプリ「鯉ライフ」。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="鯉ライフ — スマホの中に、小さな池をひとつ。">
+<meta property="og:description" content="錦鯉を買って、育てて、眺める。つくった池は、そのままライブ壁紙に。">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
@@ -159,6 +164,23 @@
   .steps b { display: block; font-weight: 700; }
   .steps span { color: var(--muted); font-size: 14.5px; }
 
+  /* ---------- video / faq ---------- */
+  .video { padding-block: clamp(32px, 5vw, 56px); border-top: 1px solid var(--line); text-align: center; }
+  .video[hidden] { display: none; }
+  .video h2 { font-size: clamp(23px, 3.8vw, 31px); margin-bottom: 18px; }
+  .video video { display: block; margin: 0 auto; width: min(100%, 320px); aspect-ratio: 9 / 16; border-radius: 24px; background: var(--pond-deep); box-shadow: 0 22px 40px -18px rgba(5, 25, 26, .55); }
+  .video .cap { max-width: none; }
+  .faq { padding-block: clamp(36px, 6vw, 64px); border-top: 1px solid var(--line); }
+  .faq h2 { font-size: clamp(23px, 3.8vw, 31px); margin-bottom: 18px; }
+  .qa { display: grid; gap: 10px; max-width: 46em; }
+  .qa details { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 0 18px; }
+  .qa summary { cursor: pointer; font-weight: 700; padding: 14px 0; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+  .qa summary::-webkit-details-marker { display: none; }
+  .qa summary::after { content: "+"; color: var(--accent); font-size: 22px; line-height: 1.3; flex: none; }
+  .qa details[open] summary::after { content: "\2212"; }
+  .qa details p { padding: 0 0 16px; color: var(--muted); font-size: 15px; }
+  .cta.soon { background: transparent; color: var(--pond-ink); border: 1.5px solid rgba(233, 244, 241, .55); cursor: default; }
+
   /* ---------- closing ---------- */
   .closing { background: var(--pond); color: var(--pond-ink); position: relative; overflow: hidden; margin-top: clamp(24px, 4vw, 48px); }
   .closing .wrap { padding-block: clamp(56px, 9vw, 96px); position: relative; }
@@ -273,6 +295,7 @@
       <span class="badge" data-i18n="b1">ライブ壁紙になる池</span>
       <span class="badge" data-i18n="b2">54品種の図鑑</span>
       <span class="badge" data-i18n="b3">22の言語に対応</span>
+      <span class="badge" data-i18n="b4">アプリ内課金なし</span>
     </div>
   </div>
   <svg class="wave" viewBox="0 0 1000 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0,48 C120,12 240,8 360,36 C480,64 600,70 720,40 C820,16 920,18 1000,44 L1000,80 L0,80 Z"/></svg>
@@ -281,7 +304,13 @@
 <main>
   <section class="wrap lead">
     <p data-i18n="lead1"><strong>鯉ライフは、錦鯉を買って、育てて、眺める</strong>、癒やし系の育成アプリです。つくった池は、そのままライブ壁紙にできます。</p>
-    <p data-i18n="lead2">忙しい日も、鯉は静かに泳いでいます。ちょっと手が空いたら、エサをあげて、成長を確かめて、お気に入りの一匹を探す。そのくらいの距離感で続けられます。</p>
+    <p data-i18n="lead2">忙しい日も、鯉は静かに泳いでいます。手が空いたら、エサをあげて、成長を確かめる。そのくらいの距離感で続けられます。</p>
+  </section>
+
+  <section class="wrap video" id="video" hidden>
+    <h2 data-i18n="v_h">30秒で、鯉ライフ。</h2>
+    <video id="promo" controls playsinline preload="none" poster="img/feed.jpg"><source src="video/promo_short.mp4" type="video/mp4"></video>
+    <p class="cap" data-i18n="v_cap">音が出ます。画面は開発中のビルドです。</p>
   </section>
 
   <section class="feature">
@@ -290,13 +319,10 @@
         <div class="eyebrow" data-i18n="f1_eye">ライブ壁紙</div>
         <h2 data-i18n="f1_h">ホーム画面が、水の上になる。</h2>
         <p data-i18n="f1_p1">お気に入りの池は、ライブ壁紙に設定できます。画面を軽くタップすると、エサが水面に落ちて、鯉たちがゆっくり集まってきます。</p>
-        <p data-i18n="f1_p2">エサやりには、色揚げの効果があります。池の鯉全体の発色と、模様のキワが、あげるたびに少しずつ冴えていきます。食べた鯉だけでなく、池のみんなに効きます。</p>
+        <p data-i18n="f1_p2">エサやりには色揚げの効果があり、池の鯉全体の発色と模様のキワが、あげるたびに少しずつ冴えていきます。食べた鯉だけでなく、池のみんなに効きます。</p>
       </div>
       <div class="phone-col">
-        <div class="phones">
-          <div class="phone"><img src="img/swim.jpg" alt="池を上から見た画面。睡蓮の葉と石のあいだを、錦鯉が泳いでいる" data-i18n-alt="f1_alt1" loading="lazy"></div>
-          <div class="phone"><img src="img/feed.jpg" alt="タップで落ちたエサに、鯉が寄ってくる様子" data-i18n-alt="f1_alt2" loading="lazy"></div>
-        </div>
+        <div class="phone"><img src="img/feed.jpg" alt="タップで落ちたエサに、鯉が寄ってくる様子" data-i18n-alt="f1_alt2" loading="lazy"></div>
         <p class="cap" data-i18n="f1_cap">タップで撒いたエサに、鯉が寄ってくる。</p>
       </div>
     </div></div>
@@ -310,11 +336,13 @@
       <div class="copy">
         <div class="eyebrow" data-i18n="f2_eye">ショップ</div>
         <h2 data-i18n="f2_h">最初の一匹は、ショップで。</h2>
-        <p data-i18n="f2_p">初期所持金は50万pt。ショップに並ぶ鯉は、年齢も体長も模様もさまざまです。気に入った一匹を選んで、池に迎えましょう。</p>
+        <p data-i18n="f2_p">初期所持金は50万pt。年齢も体長も模様もさまざまな鯉の中から、気に入った一匹を池に迎えましょう。</p>
         <ul class="points">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><span data-i18n="f2_li1"><b>店名は、いる場所の町名から。</b>「鯉ショップ○○店」のように付き、その日の注目品種も、その町で決まります。位置は、お店を決めることと、天気に合わせることに使います（許可しなければ、端末の地域設定の国のお店になります）。周りのお店と、その注目品種は、右上「⋮」メニューの「鯉ショップマップ」で、地図で確かめられます。</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14-5.3L20 9"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-14 5.3L4 15"/><path d="M4 20v-5h5"/></svg><span data-i18n="f2_li2"><b>店ごとに、得意な品種がある。</b>品揃えは「更新」で入れ替えられます（1日の無料回数あり）。</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><span data-i18n="f2_li1"><b>店名は、いる場所の町名から。</b>「鯉ショップ○○店」のように付き、その日の注目品種も、その町で決まります。</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg><span data-i18n="f2_li3"><b>近くのお店は、地図で。</b>右上「⋮」の「鯉ショップマップ」で、周りのお店と注目品種を確かめられます。</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14-5.3L20 9"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-14 5.3L4 15"/><path d="M4 20v-5h5"/></svg><span data-i18n="f2_li2"><b>品揃えは、入れ替えられる。</b>「更新」で入れ替わります（1日2回まで無料）。</span></li>
         </ul>
+        <p class="note" style="margin-top:14px" data-i18n="f2_note">位置は、お店と天気を決めるためだけに使います。許可しなくても遊べます（その場合は、端末の地域設定の国のお店になります）。</p>
       </div>
     </div></div>
   </section>
@@ -337,10 +365,7 @@
   <section class="feature rev">
     <div class="wrap"><div class="grid">
       <div class="phone-col">
-        <div class="phones">
-          <div class="phone"><img src="img/pond.jpg" alt="池の画面。水質の印、餌代、電気代と、鯉の一覧" data-i18n-alt="f4_alt1" loading="lazy"></div>
-          <div class="phone"><img src="img/pump.jpg" alt="水流ポンプをオフ・低・中・高から選ぶ画面" data-i18n-alt="f4_alt2" loading="lazy"></div>
-        </div>
+        <div class="phone"><img src="img/pump.jpg" alt="池の状態（水質の印、餌代、電気代）と、水流ポンプをオフ・低・中・高から選ぶ画面" data-i18n-alt="f4_alt2" loading="lazy"></div>
         <p class="cap" data-i18n="f4_cap">池の状態と、水流ポンプの切り替え。</p>
       </div>
       <div class="copy">
@@ -373,12 +398,12 @@
   <section class="wrap more">
     <h2 data-i18n="more_h">まだまだ、楽しみがあります。</h2>
     <div class="tiles">
-      <div class="tile"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="12" height="9" rx="2"/><rect x="17" y="5" width="12" height="9" rx="2"/><rect x="3" y="18" width="12" height="9" rx="2"/><path d="M23 19v7M19.5 22.5h7"/></svg><h3 data-i18n="t1h">池は、増やせる</h3><p data-i18n="t1p">池をつくって、鯉の顔ぶれを分けられます。池ごとに時間の進み方も、ポンプの設定も別です。</p></div>
-      <div class="tile"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 22c4-6 8-6 11 0s7 6 11 0"/><circle cx="23" cy="9" r="3.5"/><path d="M5 27h22"/></svg><h3 data-i18n="t2h">見た目を整える</h3><p data-i18n="t2p">背景は、水底・水中の障害物・水面の浮遊物・枝の4つの層ごとに、画風のセットから選べます。天気と明るさは、現実の天気と時刻に合わせることも、自分で決めることもできます。</p></div>
-      <div class="tile"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="12" width="24" height="15" rx="2"/><path d="M16 12v15M4 18h24"/><path d="M16 12c-3-6-8-5-7-2s5 2 7 2zM16 12c3-6 8-5 7-2s-5 2-7 2z"/></svg><h3 data-i18n="t3h">毎日のボーナス</h3><p data-i18n="t3p">1日1回もらえるボーナスで、所持金を少しずつ補えます。広告を見て増やす方法もあります。</p></div>
-      <div class="tile"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="19" r="8"/><path d="M11 3h4l2 8M21 3h-4l-2 8"/><path d="M16 15v8M13 19h6"/></svg><h3 data-i18n="t4h">ランキングで、歴代の記録を</h3><p data-i18n="t4p">大きさ、長寿、ひれの長さ、ふくよかさ、スリムさ、売値、世代。育てた鯉の記録が、7つの項目で並びます。国内や世界の記録も見られます（見るときに、記録を匿名で送る確認があります）。</p></div>
-      <div class="tile"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="4" width="18" height="24" rx="2"/><path d="M12 10h8M12 15h8M12 20h5"/></svg><h3 data-i18n="t5h">知恵袋を集める</h3><p data-i18n="t5p">池や鯉に起きた出来事で、錦鯉の文化や目利き、育て方の知恵が手に入ります。まだの知恵は、手がかりだけが見えています。</p></div>
-      <div class="tile"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="7" r="2"/><circle cx="16" cy="16" r="2"/><circle cx="16" cy="25" r="2"/></svg><h3 data-i18n="t6h">「⋮」メニューで、すぐ移動</h3><p data-i18n="t6p">右上の「⋮」から、設定・品種コレクション・ランキング・知恵袋・鯉ショップマップ・使い方・このアプリについて、へ移れます。どの画面の右上にも「⋮」があり、いま開いている項目は色が変わります。「←」で前の画面へ戻れます。</p></div>
+      <div class="tile"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="12" height="9" rx="2"/><rect x="17" y="5" width="12" height="9" rx="2"/><rect x="3" y="18" width="12" height="9" rx="2"/><path d="M23 19v7M19.5 22.5h7"/></svg><h3 data-i18n="t1h">池は、増やせる</h3><p data-i18n="t1p">池ごとに、鯉の顔ぶれも、時間の進み方も、ポンプの設定も別です。</p></div>
+      <div class="tile"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 22c4-6 8-6 11 0s7 6 11 0"/><circle cx="23" cy="9" r="3.5"/><path d="M5 27h22"/></svg><h3 data-i18n="t2h">見た目を整える</h3><p data-i18n="t2p">背景は、水底・水中の障害物・水面の浮遊物・枝の4つの層ごとに、画風のセットから選べます。天気と明るさは、現実に合わせても、自分で決めても。</p></div>
+      <div class="tile"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="12" width="24" height="15" rx="2"/><path d="M16 12v15M4 18h24"/><path d="M16 12c-3-6-8-5-7-2s5 2 7 2zM16 12c3-6 8-5 7-2s-5 2-7 2z"/></svg><h3 data-i18n="t3h">毎日のボーナス</h3><p data-i18n="t3p">毎日1回、10,000 ptがもらえます。広告を見れば、2倍です。</p></div>
+      <div class="tile"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="19" r="8"/><path d="M11 3h4l2 8M21 3h-4l-2 8"/><path d="M16 15v8M13 19h6"/></svg><h3 data-i18n="t4h">ランキングで、歴代の記録を</h3><p data-i18n="t4p">大きさ、長寿、ひれの長さ、ふくよかさ、スリムさ、売値、世代。育てた鯉の記録が、7つの項目で並びます。国内・世界の記録は、同意したときだけ、匿名で送ります。</p></div>
+      <div class="tile"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="4" width="18" height="24" rx="2"/><path d="M12 10h8M12 15h8M12 20h5"/></svg><h3 data-i18n="t5h">知恵袋を集める</h3><p data-i18n="t5p">池や鯉に起きた出来事から、錦鯉の文化や目利き、育て方の知恵が手に入ります。まだの知恵は、手がかりだけが見えています。</p></div>
+      <div class="tile"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="7" r="2"/><circle cx="16" cy="16" r="2"/><circle cx="16" cy="25" r="2"/></svg><h3 data-i18n="t6h">「⋮」メニューで、すぐ移動</h3><p data-i18n="t6p">右上の「⋮」から、どの画面へもすぐ移れます。いま開いている項目は色が変わり、「←」で前の画面へ戻れます。</p></div>
     </div>
   </section>
 
@@ -397,8 +422,21 @@
       <ol class="steps">
         <li><div><b data-i18n="s1b">アプリを入れて、ショップへ</b><span data-i18n="s1s">初期所持金は50万pt。最初の池は、あらかじめ用意されています。</span></div></li>
         <li><div><b data-i18n="s2b">気に入った鯉を迎える</b><span data-i18n="s2s">評価と値段を見比べて、池に入れましょう。</span></div></li>
+        <li><div><b data-i18n="s4b">エサをあげて、育てる</b><span data-i18n="s4s">画面をタップしてエサを。鯉は少しずつ大きくなります。</span></div></li>
         <li><div><b data-i18n="s3b">池を、ライブ壁紙に</b><span data-i18n="s3s">お気に入りの池をライブ壁紙に設定して、ホーム画面で眺めます。</span></div></li>
       </ol>
+    </div>
+  </section>
+
+  <section class="wrap faq">
+    <h2 data-i18n="faq_h">よくある質問</h2>
+    <div class="qa">
+        <details><summary data-i18n="q1">無料で遊べますか？</summary><p data-i18n="a1">はい、無料です。アプリ内課金はありません。</p></details>
+        <details><summary data-i18n="q2">広告は出ますか？</summary><p data-i18n="a2">広告は、リワード広告（動画）だけです。「広告を見て所持金UP」や「売却額を2倍」など、見たいときに自分で選んだ場面でだけ流れます。見なくても、鯉の売却と毎日のボーナスで、所持金は増えます。</p></details>
+        <details><summary data-i18n="q3">位置情報は、何に使いますか？</summary><p data-i18n="a3">お店の名前（町名）と、近くのお店の地図、現実の天気に合わせた水面の雲のために使います。許可しなくても遊べます。取得した位置は、運営者には送られません。くわしくは、プライバシーポリシーをご覧ください。</p></details>
+        <details><summary data-i18n="q4">データは、どこに保存されますか？</summary><p data-i18n="a4">池や鯉のデータは、端末の中にだけ保存されます。アカウント登録は要りません。ランキング（国内・世界）に同意したときだけ、記録を匿名で送ります。</p></details>
+        <details><summary data-i18n="q5">対応する端末は？</summary><p data-i18n="a5">Android 8.0以上です。水面に広がる波紋の演出は、Android 13以上で表示されます。</p></details>
+        <details><summary data-i18n="q6">鯉が死んでしまうことはありますか？</summary><p data-i18n="a6">あります。鯉は少しずつ大きくなり、やがて寿命を迎えます。水質が悪いと、成長が遅れて、寿命も縮みます。5月・6月にオスとメスがそろえば子鯉が生まれて、世代がつながっていきます。</p></details>
     </div>
   </section>
 
@@ -414,13 +452,13 @@
     </div>
   </section>
 
-  <div class="wrap fine" data-i18n="fine">※ 画面は開発中のビルドで、表示や数値は変わることがあります。記事中の価格・数値はアプリ内のポイント（pt）です。</div>
+  <div class="wrap fine" data-i18n="fine">※ 画面は開発中のビルドで、表示や数値は変わることがあります。記事中の価格・数値はアプリ内のポイント（pt）です。Google Play は Google LLC の商標です。</div>
   <div class="wrap legal"><a id="privacy" href="https://taka84104a.github.io/koi-life-privacy/ja.html" data-i18n="privacy" target="_blank" rel="noopener">プライバシーポリシー</a></div>
 </main>
 
 <!-- On the web the start button is a Google Play link. Inside the Android app (which injects window.KoiApp) it closes the intro, and the "don't show again" checkbox appears. -->
 <div class="bar" id="bar">
-  <a class="cta" id="start" href="https://play.google.com/store/apps/details?id=com.taka84104a.nishikigoi"><span data-i18n="start">鯉ライフを始める</span></a>
+  <a class="cta soon" id="start" aria-disabled="true"><span class="web-only" data-i18n="start_soon">Google Play で近日公開</span><span class="app-only" data-i18n="start" hidden>鯉ライフを始める</span></a>
   <label class="skip" id="skip" hidden><input type="checkbox" id="skipBox"><span data-i18n="skip">次回以降表示しない</span></label>
 </div>
 <button class="down" id="down" type="button" aria-label="ページの下へ移動" data-i18n-aria-label="down_aria" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
@@ -503,6 +541,23 @@
       start.removeAttribute('href');
       start.setAttribute('role', 'button');
       start.addEventListener('click', function () { app.start(); });
+    }
+    // Start button: before the Google Play page exists, the web shows "coming soon" (not a link). When it is published, set PUBLISHED = true.
+    // Inside the app it is the "start" button (above), so it always shows the start label.
+    var PUBLISHED = false;
+    var PLAY_URL = 'https://play.google.com/store/apps/details?id=com.taka84104a.nishikigoi';
+    var startBtn = document.getElementById('start');
+    if (app || PUBLISHED) {
+      startBtn.classList.remove('soon');
+      startBtn.removeAttribute('aria-disabled');
+      startBtn.querySelector('.web-only').hidden = true;
+      startBtn.querySelector('.app-only').hidden = false;
+      if (!app) startBtn.setAttribute('href', PLAY_URL);
+    }
+    // Intro video: shown only on the web, and only when the file is there.
+    var vsec = document.getElementById('video');
+    if (vsec && !app && window.fetch) {
+      fetch('video/promo_short.mp4', { method: 'HEAD' }).then(function (r) { if (r.ok) vsec.hidden = false; }).catch(function () {});
     }
     // Scroll-down button: shown while the page is not at the bottom; a tap scrolls to the bottom at 3240 px per second on average (ease-in-out).
     var down = document.getElementById('down');
