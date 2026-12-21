@@ -188,8 +188,13 @@
   .closing .wrap { padding-block: clamp(56px, 9vw, 96px); position: relative; }
   .closing h2 { font-size: clamp(28px, 5.4vw, 48px); max-width: 13em; }
   /* 日本語の見出しは、文節の途中（「水」と「面」の間など）で折り返さない。対応しないブラウザでは、これまでどおり */
-  h1, h2, h3 { word-break: auto-phrase; text-wrap: balance; }
+  h1, h2, h3 { text-wrap: balance; }
   .nb { white-space: nowrap; }
+  /* 本文も、文節の途中で折り返さない。日本語のときだけ、文字の間では折り返さず（keep-all）、
+     スクリプトが入れた <wbr>（文節の切れ目）でだけ折り返す。最後の行に1〜2文字だけ残るのも避ける。 */
+  p, li, summary, .cap, .note, .fine { text-wrap: pretty; }
+  html.jp-phrase h1, html.jp-phrase h2, html.jp-phrase h3, html.jp-phrase p, html.jp-phrase li, html.jp-phrase summary,
+  html.jp-phrase .cap, html.jp-phrase .note, html.jp-phrase .fine { word-break: keep-all; }
   .closing p { margin-top: 18px; max-width: 30em; opacity: .92; }
   .cta { margin: 0; display: inline-flex; align-items: center; gap: 12px; padding: 14px 26px; border-radius: 12px; background: var(--accent); color: var(--accent-ink); font-weight: 700; font-size: 17px; text-decoration: none; cursor: pointer; }
   /* Bottom bar, always visible: the start button and the "don't show again" checkbox on one line,
@@ -504,6 +509,45 @@
       return 'en'; // not a supported language: English
     }
     var current = null;
+    // 日本語の折り返し: 文節の途中（「水」と「面」の間など）では折り返さず、切れ目でだけ折り返す。
+    // Intl.Segmenter（ブラウザの日本語辞書）で単語に分け、「ひらがなで終わる語」の次が、漢字・カタカナ・英数字で始まるとき、
+    // または読点（、）の次に、<wbr> を入れる。句読点・閉じ括弧の前、開き括弧の後には入れない。
+    // 対応しないブラウザでは、何もしない（これまでどおり）。CSS（html.jp-phrase）が keep-all にして、<wbr> でだけ折り返す。
+    var PHRASE_SEL = 'h1,h2,h3,p,li,summary,.cap,.note,.fine';
+    function isHira(c) { return /[\u3041-\u309F]/.test(c); }
+    function phrasing(on) {
+      var root = document.documentElement;
+      if (!on || !window.Intl || !Intl.Segmenter) { root.classList.remove('jp-phrase'); return; }
+      var seg = new Intl.Segmenter('ja', { granularity: 'word' });
+      document.querySelectorAll(PHRASE_SEL).forEach(function (el) {
+        var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), list = [], n;
+        while ((n = w.nextNode())) { if (/[\u3040-\u30FF\u4E00-\u9FFF]/.test(n.data)) list.push(n); }
+        list.forEach(function (t) {
+          var parts = Array.from(seg.segment(t.data), function (s) { return s.segment; });
+          var out = [parts[0]], i, a, b, changed = false;
+          for (i = 1; i < parts.length; i++) {
+            a = out[out.length - 1].slice(-1); b = parts[i].charAt(0);
+            var brk = false;
+            if (!/[。、．，）」』】！？!?,.)]/.test(b) && !/[（「『【(]/.test(a) && !/\s/.test(a + b)) {
+              if (a === '、') brk = true;
+              else if (isHira(a) && !isHira(b) && !/[。、）」』】]/.test(b)) brk = true;
+            }
+            if (brk) out.push(null);
+            else if (/[」）』】]/.test(a) && isHira(b)) { out.push('\u2060'); changed = true; } // 閉じ括弧と助詞の間（「…」で）は、折り返さない（WORD JOINER）
+            out.push(parts[i]);
+          }
+          if (out.indexOf(null) < 0 && !changed) return;
+          var frag = document.createDocumentFragment(), buf = '';
+          out.forEach(function (p) {
+            if (p === null) { frag.appendChild(document.createTextNode(buf)); buf = ''; frag.appendChild(document.createElement('wbr')); }
+            else buf += p;
+          });
+          frag.appendChild(document.createTextNode(buf));
+          t.parentNode.replaceChild(frag, t);
+        });
+      });
+      root.classList.add('jp-phrase');
+    }
     function apply(code, dict) {
       var root = document.documentElement;
       root.setAttribute('lang', HTML_LANG[code] || code);
@@ -514,6 +558,7 @@
         if (el._ja.alt !== null) { k = el.getAttribute('data-i18n-alt'); v = dict ? dict[k] : el._ja.alt; if (v != null) el.setAttribute('alt', v); }
         if (el._ja.aria !== null) { k = el.getAttribute('data-i18n-aria-label'); v = dict ? dict[k] : el._ja.aria; if (v != null) el.setAttribute('aria-label', v); }
       });
+      phrasing(code === 'ja');
       document.title = code === 'ja' ? jaTitle : 'Koi Life';
       // The privacy policy exists in Japanese and English: Japanese for ja, English for every other language.
       document.getElementById('privacy').href = 'https://taka84104a.github.io/koi-life-privacy/' + (code === 'ja' ? 'ja' : 'en') + '.html';
@@ -540,7 +585,7 @@
     sel.addEventListener('change', function () { setLang(sel.value, true); });
     var first = initial();
     sel.value = first;
-    if (first !== 'ja') setLang(first, false);
+    if (first !== 'ja') setLang(first, false); else phrasing(true);
 
     // Inside the app: the start button closes the intro; the checkbox saves "don't show again".
     var app = window.KoiApp;
