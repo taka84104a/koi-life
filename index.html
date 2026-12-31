@@ -1,428 +1,330 @@
+<!doctype html>
+<html lang="ja">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>鯉ライフ</title>
-<meta name="description" content="錦鯉を買って、育てて、眺める。つくった池は、そのままライブ壁紙に。アプリ内課金なしの、癒やし系の錦鯉育成アプリ「鯉ライフ」。">
+<title>鯉ライフ — ホーム画面が、錦鯉の池に。</title>
+<meta name="description" content="錦鯉を育てた池が、そのままAndroidのライブ壁紙になる。54品種の鯉と75テーマの背景。アプリ内課金なし。">
 <meta property="og:type" content="website">
-<meta property="og:title" content="鯉ライフ — スマホの中に、小さな池をひとつ。">
-<meta property="og:description" content="錦鯉を買って、育てて、眺める。つくった池は、そのままライブ壁紙に。">
-<meta name="claude:viewport-fit-sides" content="cover">
+<meta property="og:title" content="鯉ライフ — ホーム画面が、錦鯉の池に。">
+<meta property="og:description" content="錦鯉を育てた池が、そのままAndroidのライブ壁紙になる。">
+<meta property="og:image" content="https://taka84104a.github.io/koi-life/img/hero.jpg">
+<meta name="theme-color" content="#082e30">
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
-:root{--paper:#f9f7f0;--ink:#113936;--muted:#45645e;--pond:#082e30;--red:#be3922;--line:#d5ded4;--safe-bottom:env(safe-area-inset-bottom,0px);--serif:"Shippori Mincho B1","Yu Mincho",serif}
+:root{--paper:#f5f2e8;--ink:#123532;--muted:#48645e;--pond:#082e30;--deep:#041f1d;--red:#c43d23;--serif:"Shippori Mincho B1","Yu Mincho","Hiragino Mincho ProN",Georgia,serif;--gut:max(24px,calc((100vw - 1120px)/2))}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.85 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-wrap:anywhere}
-h1,h2,h3,p,figure{margin:0}
-h1,h2,h3,.brand{font:800 1em/1.42 var(--serif);text-wrap:balance}
-h2{font-size:clamp(25px,3vw,39px);margin-bottom:22px}
-h3{font-size:21px}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.85 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-wrap:anywhere}
+html:not([lang=ja]) body{font-family:system-ui,sans-serif}
+html[lang=ja] :is(h1,h2,h3,p,dt,dd,summary){word-break:auto-phrase}
+html[lang=ko] h1,html[lang=ko] h2,html[lang=ko] h3{word-break:keep-all}
+h1,h2,h3,p,figure,dl,dd{margin:0}
+h1,h2,h3{font-family:var(--serif);font-weight:800;text-wrap:balance}
+h1{font-size:clamp(40px,5.6vw,76px);line-height:1.28}
+h2{font-size:clamp(33px,4.4vw,58px);line-height:1.32}
+h3{font-size:20px;line-height:1.5}
+html:not([lang=ja]):not([lang^=zh]):not([lang=ko]) h1{font-size:clamp(36px,4.8vw,66px)}
+html:not([lang=ja]):not([lang^=zh]):not([lang=ko]) h2{font-size:clamp(30px,3.9vw,50px)}
+p{text-wrap:pretty;max-width:34em}
+@media(min-width:900px){body{font-size:19px}}
 img,video{display:block;max-width:100%;height:auto}
-a{color:inherit}button,select{font:inherit;color:inherit;cursor:pointer}
-.wrap{width:min(1080px,90%);margin:auto}
-.mast{display:flex;align-items:center;justify-content:space-between;padding:18px 0;gap:14px}
-.brand{display:flex;align-items:center;gap:12px;font-size:25px;letter-spacing:.06em;white-space:nowrap}
-.seal{width:40px;height:40px;border-radius:50%;background:var(--red);color:white;display:grid;place-items:center;font-size:24px}
-#lang{max-width:46%;background:transparent;border:none;border-bottom:1px solid #8ca5a1;padding:5px;font-size:14px}
-.hero{background:linear-gradient(115deg,#0e4140,var(--pond) 70%);color:#fffaf0;position:relative;overflow:hidden}
-.hero-grid{display:grid;grid-template-columns:1.07fr 1fr;gap:5%;align-items:center}
-.hero-text{padding-block:64px}
-.kicker,.eyebrow{font-size:14px;font-weight:700;letter-spacing:.09em;color:#ffd49e}
-.kicker:before,.eyebrow:before{content:"";display:inline-block;vertical-align:middle;width:28px;height:2px;background:currentColor;margin-inline-end:12px}
-h1{font-size:clamp(37px,4.65vw,60px);margin:20px 0;line-height:1.35}
-h1 em{color:#ffbc8e;font-style:normal}
-@media(min-width:741px){html[lang=ja] h1{font-size:min(4.4vw,52px)}}
-.zoom{position:relative;display:block;margin:auto;border:0;padding:0;background:none;cursor:zoom-in;max-width:100%}
-.zoom:after{content:"＋";position:absolute;right:7px;bottom:7px;background:#082e30e6;color:white;width:30px;height:30px;border-radius:50%;font:20px/30px sans-serif}
-#viewer{background:transparent;padding:0;border:none;max-width:96vw;max-height:98vh;overflow:auto}
-#viewer::backdrop{background:#021d20ef}
-#viewer img{width:auto;max-height:94vh;max-width:96vw;cursor:zoom-out}
-#viewer button{position:fixed;right:10px;top:10px;width:44px;height:44px;border-radius:50%;background:var(--paper);border:1px solid var(--line);font:26px/1 sans-serif}
-.sub{max-width:26em;font-size:18px;color:#e1efeb}
-.cover{position:relative;margin-top:40px}
-.cover img{width:100%;height:clamp(540px,49vw,650px);object-fit:cover;border-radius:50% 50% 0 0 / 38% 38% 0 0}
-.jump{display:inline-flex;gap:24px;align-items:center;background:#fffaf0;color:var(--ink);padding:11px 26px;margin-top:28px;border-radius:36px;font-weight:700;border:0}
-.jump:hover{background:#ffdec0}
-.hero-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:28px}
-.hero-actions .jump{margin-top:0}
-.badges{display:flex;gap:12px 30px;flex-wrap:wrap;justify-content:space-between;border-bottom:1px solid var(--line);padding-block:24px;font-size:14px;font-weight:700}
-.badge:before{content:"◆";margin-inline-end:9px;font-size:9px;color:var(--red);vertical-align:middle}
-.block,.faq,.more,.video{padding-block:clamp(46px,7vw,90px)}
-.eyebrow{color:var(--red);margin-bottom:12px}
-.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:30px}
-.tabs button{background:none;border:1px solid #a5bab3;border-radius:32px;padding:8px 20px;font-size:15px;font-weight:700}
-.tabs button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
-.grid{display:grid;grid-template-columns:42% 1fr;align-items:center;gap:7%}
-.copy{grid-column:2;grid-row:1}
-.copy p+p{margin-top:14px}
-.phone-col{grid-column:1;grid-row:1;min-width:0;background:#e2eae2;padding:30px;border-radius:24px}
-.phone img{width:auto;max-height:510px;border-radius:16px;margin:auto;box-shadow:0 12px 25px #123b3624}
-.cap,.note,.fine,.legal{font-size:13px;color:var(--muted)}
-.cap{text-align:center;margin-top:12px}
-.points{list-style:none;padding:0;font-size:15px}
-.points li{display:flex;align-items:flex-start;gap:12px;margin-top:12px}
-.points svg,.tile svg{width:22px;height:22px;flex:none;color:var(--red);margin-top:3px}
-.grades{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
-.grade{border-bottom:2px solid var(--line);font-weight:bold}.grade.top{color:var(--red);border-color:currentColor}
-.seasons{background:var(--pond);color:#fffaf0}
-.seasons p{color:#d7e6e2;max-width:44em}
-.pond-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:32px}
-.pond-grid img{border-radius:14px;width:100%}
-figcaption{text-align:center;font:800 19px/1.5 var(--serif);margin-top:12px}
-.edit{display:grid;grid-template-columns:1fr 46%;align-items:center;gap:8%;margin-top:48px;border-top:1px solid #ffffff40;padding-top:44px}
-.edit h3{margin-bottom:15px;font-size:26px}
-.pair{display:flex;align-items:center;justify-content:center;gap:4%}
-.pair img{width:46%;border-radius:12px}
-.more{border-bottom:1px solid var(--line)}
-.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
-@media(min-width:741px){.tile:first-child{grid-row:span 2;align-self:center}.tile:first-child:before{content:"";display:block;height:130px;background:url(img/koi_kohaku.png) center/contain no-repeat;transform:rotate(-15deg);margin-bottom:18px}}
-.tile svg{width:30px;height:30px}.tile h3{margin:6px 0}.tile p{font-size:15px;color:var(--muted)}
-.faq{max-width:800px}
-details{border-bottom:1px solid var(--line)}
-summary{padding-block:17px;cursor:pointer;font-weight:700}
-details p{padding-bottom:18px;color:var(--muted)}
-.video{text-align:center}.video video{max-width:100%;width:300px;border-radius:18px;margin:auto}.video .wide{width:700px;margin-top:28px}
-.closing{text-align:center;background:#e5ece4;padding:48px 0}.closing p{max-width:38em;margin:auto}
-.fine{padding-top:28px}.legal{padding:10px 0 calc(128px + var(--safe-bottom))}
-.bar{background:#082e30;position:fixed;inset:auto 0 0;z-index:5;color:white;display:flex;justify-content:center;align-items:center;gap:16px;box-shadow:0 -1px 0 #ffffff29;padding:12px 14px calc(12px + var(--safe-bottom))}
-.cta{display:inline-block;background:#c43d23;border-radius:38px;padding:12px 30px;color:white;font-size:16px;line-height:1.5;text-decoration:none;font-weight:700;text-align:center;cursor:pointer}
-.cta:hover{background:#ad331f}
-.skip{display:flex;align-items:center;font-size:13px;gap:6px;line-height:1.4}.skip input{accent-color:#da452b;width:18px;height:18px;flex:none}
-@media(max-width:740px){
- .mast{padding-block:11px}.brand{font-size:21px}.seal{width:32px;height:32px;font-size:20px}
- .hero-grid,.grid,.edit{display:flex;flex-direction:column;align-items:stretch}
- .hero-text{padding:32px 0 0}.sub{font-size:16px}.kicker{font-size:12px}h1{font-size:clamp(29px,9vw,44px);margin:12px 0}
- .jump{margin-top:18px;padding:8px 22px;font-size:14px}
- .cover{margin-top:24px}.cover img{height:min(92vw,425px);border-radius:48% 48% 0 0 / 32% 32% 0 0}
- .badges{display:grid;grid-template-columns:1fr 1fr;font-size:13px;gap:10px}
- .tabs{gap:6px;margin-bottom:20px}.tabs button{padding:7px 12px;font-size:14px}
- .phone-col{order:-1;padding:18px;margin-bottom:24px}.phone img{max-height:390px}
- .pond-grid,.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
- .edit{gap:22px}.pair{max-width:420px;margin:auto}
- .cta{padding:11px 16px;font-size:14px}.bar{gap:10px}.skip{max-width:45%;font-size:12px}
-}
-@media(max-width:480px){.tiles{grid-template-columns:1fr}.tile{padding-inline-start:42px;position:relative}.tile svg{position:absolute;inset-inline-start:0;top:2px}}
-</style>
+a{color:inherit}
+button,select{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #ffbc8e;outline-offset:3px}
+.cta{display:inline-block;background:var(--red);color:#fff;font-weight:700;text-decoration:none;line-height:1.5;padding:14px 32px;border-radius:40px}
+a.cta:hover{background:#a93119}
+.cta.soon{background:none;box-shadow:inset 0 0 0 1.5px currentColor;color:inherit}
 
-<header class="wrap mast">
-  <div class="brand"><span class="seal" aria-hidden="true">鯉</span><span id="brand">鯉ライフ</span></div>
-  <select id="lang" aria-label="Language"></select>
+/* 1 冒頭: 池が画面いっぱい */
+.hero{position:relative;background:var(--deep);color:#fffaf0;min-height:100svh;display:flex;align-items:flex-start;overflow:hidden}
+.hero video{position:absolute;inset-block:0;inset-inline-end:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(4,31,29,.94),rgba(4,31,29,.8) 34%,rgba(4,31,29,0) 58%)}
+.top{position:absolute;z-index:2;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px var(--gut)}
+.brand{font:800 24px/1.3 var(--serif);letter-spacing:.06em;white-space:nowrap}
+#lang{background:rgba(4,31,29,.45);border:1px solid #ffffff59;border-radius:20px;padding:6px 12px;font-size:14px;max-width:46vw}
+#lang option{color:#123532;background:#fff}
+.hero-text{position:relative;z-index:1;padding:104px var(--gut) 56px}
+.hero-text p{font-size:1.06em;margin:18px 0 28px;color:#e6f0ec}
+@media(min-width:900px){
+ .hero{align-items:center;height:100svh;min-height:600px;max-height:980px}
+ .hero video{width:52%;object-position:50% 78%}
+ .hero:after{inset-inline-start:calc(48% - 2px);inset-inline-end:auto;width:26%;background:linear-gradient(90deg,var(--deep),rgba(4,31,29,0))}
+ [dir=rtl] .hero:after{background:linear-gradient(270deg,var(--deep),rgba(4,31,29,0))}
+ .hero-text{width:56%;padding-block:0;padding-inline-end:0}
+}
+
+/* 2 エサ: 押すと鯉が寄る */
+.feed{display:grid;grid-template-columns:1fr}
+.pond{order:2;position:relative;border:0;padding:0;background:var(--pond);display:block;width:100%;aspect-ratio:9/10;overflow:hidden}
+.pond video,.pond img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.drop{position:absolute;left:50%;top:44%;width:76px;height:76px;margin:-38px;border-radius:50%;border:2px solid #fffaf0;opacity:.9}
+.drop:before{content:"";position:absolute;inset:28px;border-radius:50%;background:#f3b97a}
+.playing .drop{display:none}
+@media(prefers-reduced-motion:no-preference){.drop:after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid #fffaf0;animation:rip 2.8s ease-out infinite}@keyframes rip{from{transform:scale(1);opacity:.7}to{transform:scale(2.1);opacity:0}}}
+.feed-text{padding:64px var(--gut) 30px}
+.feed-text p{margin:16px 0 26px}
+.act{background:none;border:1.5px solid var(--ink);border-radius:40px;padding:12px 30px;font-weight:700}
+.act:hover{background:var(--ink);color:#fff}
+@media(min-width:900px){.feed{grid-template-columns:minmax(0,1fr) minmax(0,.82fr);align-items:center;gap:7vw;padding:120px var(--gut)}.pond{border-radius:6px;aspect-ratio:9/13}.feed-text{padding:0}}
+
+/* 3 一匹 */
+.one{padding:76px var(--gut) 96px;display:grid;gap:36px}
+.one .txt p{margin-top:16px}
+.card{width:100%;max-width:520px;border-radius:10px}
+.book{width:58%;max-width:300px;margin-inline-start:auto;margin-top:-22px;border-radius:10px;box-shadow:0 14px 34px #0a2b2845;position:relative}
+@media(min-width:900px){.one{grid-template-columns:1.1fr .9fr;gap:7vw;align-items:center;padding:24px var(--gut) 150px}.shots{display:grid;grid-template-columns:1.62fr 1fr;gap:18px;align-items:start}.card{max-width:none}.book{width:100%;max-width:none;margin:64px 0 0}}
+
+/* 4 四季の池と、75テーマの壁 */
+.wall{background:var(--pond);color:#fffaf0;padding:88px 0 0;overflow:hidden}
+.wall-head{padding:0 var(--gut) 34px;display:grid;gap:30px}
+.wall-head p{color:#d5e5e0;margin:16px 0 24px}
+.months{display:flex;gap:8px;flex-wrap:wrap}
+.months button{background:none;border:1px solid #ffffff66;border-radius:30px;padding:8px 22px;font-weight:700}
+.months button[aria-pressed=true]{background:#fffaf0;color:var(--ink);border-color:#fffaf0}
+.turn{position:relative}
+.turn img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s}
+.turn img.on{opacity:1}
+.big{aspect-ratio:4/3;border-radius:6px;overflow:hidden;background:var(--deep)}
+.tiles{aspect-ratio:2025/1500;width:100%;min-width:1500px;inset-inline-start:50%;transform:translateX(-50%)}
+[dir=rtl] .tiles{transform:translateX(50%)}
+@media(min-width:900px){.wall{padding-top:120px}.wall-head{grid-template-columns:.8fr 1.2fr;gap:6vw;align-items:center;padding-bottom:90px}}
+
+/* 5 一生 */
+.life{padding:100px var(--gut);display:grid;gap:36px}
+.life p{margin-top:16px}
+.life video{width:100%;aspect-ratio:16/9;background:var(--pond);border-radius:6px}
+.life figcaption{font-size:.84em;color:var(--muted);margin-top:10px}
+@media(min-width:900px){.life{grid-template-columns:.8fr 1.2fr;gap:6vw;align-items:center;padding-block:150px}}
+
+/* 6 時計 */
+.clock{position:relative;color:#fffaf0;background:var(--deep)}
+.clock img{width:100%;height:min(178vw,92svh);object-fit:cover;object-position:50% 40%}
+.clock:after{content:"";position:absolute;inset:50% 0 0;background:linear-gradient(rgba(4,31,29,0),rgba(4,31,29,.86) 45%,rgba(4,31,29,.95))}
+.clock div{position:absolute;z-index:1;inset:auto 0 0;padding:0 var(--gut) 56px}
+.clock p{margin-top:12px;color:#e6f0ec}
+@media(min-width:900px){.clock img{height:min(56vw,88svh)}}
+
+/* 7 ほかの楽しみ・質問 */
+.more{padding:100px var(--gut) 40px}
+.more dl{display:grid;gap:26px 6vw;margin-top:36px}
+.more dt{font:800 20px/1.5 var(--serif)}
+.more dd{color:var(--muted);margin-top:4px;max-width:32em}
+.faq{padding:60px var(--gut) 110px}
+.faq div{margin-top:28px;border-top:1px solid #c5d0c6}
+details{border-bottom:1px solid #c5d0c6}
+summary{padding:18px 0;font-weight:700}
+details p{padding-bottom:20px;color:var(--muted)}
+@media(min-width:900px){.more dl{grid-template-columns:1fr 1fr}.faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:6vw}.faq div{margin-top:0}}
+
+/* 8 結び */
+.end{position:relative;background:var(--deep) url(img/clock-wide.webp) 50% 0/cover;color:#fffaf0;text-align:center;padding:110px 24px 40px}
+.end:before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(4,31,29,.7),rgba(4,31,29,.93))}
+.end>*{position:relative}
+.end .cta{margin:32px 0 84px}
+.end p{max-width:52em;margin:auto;font-size:13px;color:#c4d6d0}
+.end p+p{margin-top:12px}
+@media(prefers-reduced-motion:reduce){.turn img{transition:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <video id="heroVideo" src="video/hero.mp4" poster="img/hero.jpg" muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video>
+  <div class="top"><span class="brand" id="brand">鯉ライフ</span><select id="lang" aria-label="Language"></select></div>
+  <div class="hero-text">
+    <h1 data-i18n="h_home">ホーム画面が、<br>錦鯉の池に。</h1>
+    <p data-i18n="p_home">錦鯉を育てた池が、そのままAndroidのライブ壁紙になります。</p>
+    <a class="cta" data-cta></a>
+  </div>
 </header>
 <main>
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div class="hero-text">
-        <p class="kicker" data-i18n="kicker">錦鯉ライブ壁紙アプリ「鯉ライフ」</p>
-        <h1 data-i18n="h1">スマホの中に、<br>小さな<em>池</em>をひとつ。</h1>
-        <p class="sub" data-i18n="sub">ホームを開くたび、鯉が泳いでいる。タップすればエサを求めて集まり、放っておいても、少しずつ大きくなる。</p>
-        <div class="hero-actions">
-          <!-- アプリの中だけ: 最初の画面から、すぐ始められるボタン（下の固定バーのボタンと同じ。アプリの外では出さない） -->
-          <a class="cta" id="start2" role="button" tabindex="0" hidden><span data-i18n="start">鯉ライフを始める</span></a>
-          <button class="jump" id="jump"><span data-i18n="two_h2">はじめかた</span><span aria-hidden="true">↓</span></button>
-        </div>
-      </div>
-      <div class="cover"><img src="img/feed.jpg" width="720" height="1280" alt="" fetchpriority="high"></div>
-    </div>
-  </section>
-  <div class="wrap badges">
-    <span class="badge" data-i18n="b1">ライブ壁紙になる池</span>
-    <span class="badge" data-i18n="b2">54品種の図鑑</span>
-    <span class="badge" data-i18n="b3">22の言語に対応</span>
-    <span class="badge" data-i18n="b4">アプリ内課金なし</span>
+<section class="feed">
+  <button type="button" class="pond" id="pond" aria-labelledby="feedBtn"><img id="feedImg" src="img/feed-before.jpg" alt=""><video id="feedVideo" src="video/feed.mp4" muted playsinline preload="none" hidden></video><span class="drop"></span></button>
+  <div class="feed-text">
+    <h2 data-i18n="h_feed">タップで、<br>エサやり。</h2>
+    <p data-i18n="p_feed">画面を軽くタップすると、エサが水面に落ちて、鯉たちが集まってきます。</p>
+    <button type="button" class="act" id="feedBtn" data-i18n="feed_btn">エサをあげる</button>
   </div>
-  <div class="block wrap" id="guide">
-    <h2 data-i18n="two_h2">はじめかた</h2>
-    <div class="tabs">
-      <button type="button" aria-pressed="true" aria-controls="panel-2" data-i18n="f2_eye">ショップ</button>
-      <button type="button" aria-pressed="false" aria-controls="panel-3" data-i18n="f3_eye">目利き</button>
-      <button type="button" aria-pressed="false" aria-controls="panel-4" data-i18n="f4_eye">育てる</button>
-      <button type="button" aria-pressed="false" aria-controls="panel-1" data-i18n="f1_eye">ライブ壁紙</button>
-      <button type="button" aria-pressed="false" aria-controls="panel-5" data-i18n="f5_eye">図鑑</button>
-    </div>
-    <section class="feature" id="panel-2">
-    <div><div class="grid">
-      <div class="phone-col">
-        <div class="phone"><img src="img/device-shop2.webp" alt="錦鯉ショップの画面。鯉のカードが並び、年齢・体長・格付け・値段が見える" data-i18n-alt="f2_alt" loading="lazy"></div>
-      </div>
-      <div class="copy">
-
-        <h2 data-i18n="f2_h">最初の一匹は、ショップで。</h2>
-        <p data-i18n="f2_p">初期所持金は300万pt。年齢も体長も模様もさまざまな鯉の中から、気に入った一匹を池に迎えましょう。</p>
-        <ul class="points">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><span data-i18n="f2_li1"><b>店名は、いる場所の町名から。</b>「鯉ショップ○○店」のように付き、その日の注目品種も、その町で決まります。</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg><span data-i18n="f2_li3"><b>近くのお店は、地図で。</b>右上「⋮」の「鯉ショップマップ」で、周りのお店と注目品種を確かめられます。</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14-5.3L20 9"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-14 5.3L4 15"/><path d="M4 20v-5h5"/></svg><span data-i18n="f2_li2"><b>品揃えは、入れ替えられる。</b>「更新」で入れ替わります（1日2回まで無料）。</span></li>
-        </ul>
-        <p class="note" style="margin-top:14px" data-i18n="f2_note">位置は、お店と天気を決めるためだけに使います。許可しなくても遊べます（その場合は、端末の地域設定の国のお店になります）。</p>
-      </div>
-    </div></div>
-  </section>
-<section class="feature" id="panel-3" hidden>
-    <div><div class="grid">
-      <div class="copy">
-
-        <h2 data-i18n="f3_h">鯉にも、目利きの楽しさがある。</h2>
-        <p data-i18n="f3_p">どの鯉にも、体型・模様の配り・キワの切れ・鮮やかさの4つの評価があります。総合点で格付けされ、評価は売値にそのまま響きます。</p>
-        <div class="grades" aria-label="格付けの段階" data-i18n-aria-label="f3_aria"><span class="grade top" data-i18n="g1">特品</span><span class="grade" data-i18n="g2">優品</span><span class="grade" data-i18n="g3">良品</span><span class="grade" data-i18n="g4">並</span></div>
-        <p class="note" style="margin-top:18px" data-i18n="f3_note">同じ紅白でも、模様の出方ひとつで評価はまるで違います。育てるうちに評価が変わるのも見どころです。</p>
-      </div>
-      <div class="phone-col">
-        <div class="phone"><img src="img/device-owned.webp" alt="鯉のステータス。評価の棒グラフ、格付け、売値が表示されている" data-i18n-alt="f3_alt" loading="lazy"></div>
-      </div>
-    </div></div>
-  </section>
-<section class="feature" id="panel-4" hidden>
-    <div><div class="grid">
-      <div class="phone-col">
-        <div class="phone"><img src="img/device-pump.webp" alt="池の状態（水質の印、餌代、電気代）と、水流ポンプをオフ・低・中・高・最大から選ぶ画面" data-i18n-alt="f4_alt2" loading="lazy"></div>
-        <p class="cap" data-i18n="f4_cap">池の状態と、水流ポンプの切り替え。</p>
-      </div>
-      <div class="copy">
-
-        <h2 data-i18n="f4_h">育てるほど、池は“生きもの”になる。</h2>
-        <p data-i18n="f4_p">鯉は年を重ねて大きくなり、やがて寿命を迎えます。時間の進み方は池ごとに変えられて、標準では現実の1日でアプリ内の30日が過ぎます。</p>
-        <ul class="points">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.2 6 10.5a6 6 0 0 1-12 0C6 9.2 12 3 12 3z"/></svg><span data-i18n="f4_li1"><b>水質を保つ。</b>鯉は大きいほど水を汚します。水質が悪くなると、成長が遅れ、繁殖しにくくなり、寿命も縮みます。</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 3a9 9 0 0 1 9 9"/><path d="M12 21a9 9 0 0 1-9-9"/></svg><span data-i18n="f4_li2"><b>水流ポンプで守る。</b>オフ・低・中・高・最大から選べます。ただし電気代がかかるので、鯉の数との相談です。1つの池に入れられる鯉は、50匹までです。</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.9c0 5.4-7.5 10-7.5 10z"/></svg><span data-i18n="f4_li3"><b>子鯉が生まれる。</b>5月・6月の繁殖期にオスとメスがそろえば、新しい鯉が誕生します。</span></li>
-        </ul>
-      </div>
-    </div></div>
-  </section>
-<section class="feature" id="panel-1" hidden>
-    <div><div class="grid">
-      <div class="copy">
-
-        <h2 data-i18n="f1_h">ホーム画面が、水の上になる。</h2>
-        <p data-i18n="f1_p1">お気に入りの池は、ライブ壁紙に設定できます。画面を軽くタップすると、エサが水面に落ちて、鯉たちがゆっくり集まってきます。</p>
-        <p data-i18n="f1_p2">エサやりには色揚げの効果があり、池の鯉全体の発色と模様のキワが、続けるほど少しずつ冴えていきます（数えるのは、池の時間で15日に1回）。食べた鯉だけでなく、池のみんなに効きます。</p>
-      </div>
-      <div class="phone-col">
-        <div class="phone"><img src="img/device-feed.webp" alt="タップで落ちたエサに、鯉が寄ってくる様子" data-i18n-alt="f1_alt2" loading="lazy"></div>
-        <p class="cap" data-i18n="f1_cap">タップで撒いたエサに、鯉が寄ってくる。</p>
-      </div>
-    </div></div>
-  </section>
-<section class="feature" id="panel-5" hidden>
-    <div><div class="grid">
-      <div class="copy">
-
-        <h2 data-i18n="f5_h">54品種、集めきれるかな。</h2>
-        <p data-i18n="f5_p1">手に入れた品種は、品種コレクションに登録されます。収集率は画面の上に出て、まだ出会っていない品種はシルエットのまま。レア度は星で示されます。</p>
-        <p data-i18n="f5_p2">紅白、大正三色、昭和三色の御三家から、プラチナ黄金、浅黄、茶鯉まで。次はどの品種に会えるでしょう。</p>
-      </div>
-      <div class="phone-col">
-        <div class="phone"><img src="img/device-book.webp" alt="品種コレクション。収集率7/54。入手した品種はカラー、未入手はシルエット" data-i18n-alt="f5_alt" loading="lazy"></div>
-      </div>
-    </div></div>
-  </section>
+</section>
+<section class="one">
+  <div class="shots"><img class="card" id="card" src="img/card_ja.webp" alt="" loading="lazy" width="600" height="683"><img class="book" id="book" src="img/book_ja.webp" alt="" loading="lazy" width="540" height="1035"></div>
+  <div class="txt">
+    <h2 data-i18n="h_one">一匹ごとに、<br>ちがう個性。</h2>
+    <p data-i18n="p_one">同じ品種でも、模様や評価は一匹ずつ違います。気に入った鯉を池に迎え、54品種の図鑑を埋めていきます。</p>
   </div>
-  <section class="seasons block" id="ponds">
-    <div class="wrap">
-      <h2 id="pond-heading" data-i18n="pond_h">四季を彩る、あなただけの池。</h2>
-      <p class="pond-intro" data-i18n="pond_intro">同じ池でも、月が変わると水辺の景色が変わります。現実の月やアプリ内の月に合わせたり、好きな月に固定したりできます。</p>
-      <div class="pond-grid">
-        <figure><img src="img/device-full.webp" width="720" height="1400" alt="" loading="lazy"><figcaption data-i18n="pond_spring">春</figcaption></figure>
-        <figure><img src="img/device-summer.webp" width="720" height="1400" alt="" loading="lazy"><figcaption data-i18n="pond_summer">夏</figcaption></figure>
-        <figure><img src="img/device-autumn.webp" width="720" height="1400" alt="" loading="lazy"><figcaption data-i18n="pond_autumn">秋</figcaption></figure>
-        <figure><img src="img/device-winter.webp" width="720" height="1400" alt="" loading="lazy"><figcaption data-i18n="pond_winter">冬</figcaption></figure>
-      </div>
-      <div class="edit">
-        <div>
-          <h3 data-i18n="pond_styles">背景の画風も、好みに合わせて。</h3>
-          <p data-i18n="t2p">背景は、水底・水中の障害物・水面にとどまる物・枝の4つの層ごとに、画風のセットから選べます。枝からは花びらや葉が落ちて、水面を流れます。天気と明るさは、現実に合わせても、自分で決めても。</p>
-        </div>
-        <div class="pair">
-          <img src="img/device-themes.webp" alt="" loading="lazy">
-          <img src="img/device-season3.webp" alt="" loading="lazy">
-        </div>
-      </div>
+</section>
+<section class="wall">
+  <div class="wall-head">
+    <div>
+    <h2 data-i18n="h_theme">背景は、<br>75テーマ。</h2>
+    <p data-i18n="p_theme">自然の池から、和の絵、絵画、工芸、光と夜まで。どの池にも、四季があります。</p>
+    <div class="months" id="months">
+      <button type="button" data-m="04" aria-pressed="true" data-i18n="pond_spring">春</button>
+      <button type="button" data-m="07" aria-pressed="false" data-i18n="pond_summer">夏</button>
+      <button type="button" data-m="10" aria-pressed="false" data-i18n="pond_autumn">秋</button>
+      <button type="button" data-m="01" aria-pressed="false" data-i18n="pond_winter">冬</button>
     </div>
-  </section>
-  <section class="wrap video" id="video" hidden>
-    <h2 data-i18n="v_h">30秒で、鯉ライフ。</h2>
-    <video id="promo" controls playsinline preload="none" poster="img/feed.jpg"><source src="video/promo_short.mp4" type="video/mp4"></video>
-    <p class="cap" data-i18n="v_cap">音が出ます。画面は開発中のビルドです。</p>
-    <video id="promoStore" class="wide" controls playsinline preload="metadata"><source src="video/promo_play.mp4" type="video/mp4"></video>
-  </section>
-  <section class="wrap more">
-    <h2 data-i18n="more_h">まだまだ、楽しみがあります。</h2>
-    <div class="tiles">
-      <div class="tile"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="12" height="9" rx="2"/><rect x="17" y="5" width="12" height="9" rx="2"/><rect x="3" y="18" width="12" height="9" rx="2"/><path d="M23 19v7M19.5 22.5h7"/></svg><h3 data-i18n="t1h">池は、増やせる</h3><p data-i18n="t1p">池ごとに、鯉の顔ぶれも、時間の進み方も、ポンプの設定も別です。</p></div>
-      <div class="tile"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="12" width="24" height="15" rx="2"/><path d="M16 12v15M4 18h24"/><path d="M16 12c-3-6-8-5-7-2s5 2 7 2zM16 12c3-6 8-5 7-2s-5 2-7 2z"/></svg><h3 data-i18n="t3h">毎日のボーナス</h3><p data-i18n="t3p">毎日1回、10,000 ptがもらえます。広告を見れば、2倍です。</p></div>
-      <div class="tile"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="19" r="8"/><path d="M11 3h4l2 8M21 3h-4l-2 8"/><path d="M16 15v8M13 19h6"/></svg><h3 data-i18n="t4h">ランキングで、歴代の記録を</h3><p data-i18n="t4p">大きさ、長寿、ひれの長さ、ふくよかさ、スリムさ、売値、世代。育てた鯉の記録が、7つの項目で並びます。国内・世界の記録は、同意したときだけ、匿名で送ります。</p></div>
-      <div class="tile"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="4" width="18" height="24" rx="2"/><path d="M12 10h8M12 15h8M12 20h5"/></svg><h3 data-i18n="t5h">知恵袋を集める</h3><p data-i18n="t5p">毎日のボーナスを受け取るたびに、錦鯉の文化や目利き、育て方の知恵が1つずつ手に入ります。まだの知恵は「？？？」と出ます。</p></div>
-      <div class="tile"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="7" r="2"/><circle cx="16" cy="16" r="2"/><circle cx="16" cy="25" r="2"/></svg><h3 data-i18n="t6h">「⋮」メニューで、すぐ移動</h3><p data-i18n="t6p">右上の「⋮」から、どの画面へもすぐ移れます。いま開いている項目は色が変わり、「←」で前の画面へ戻れます。</p></div>
     </div>
-  </section>
-  <section class="wrap faq">
-    <h2 data-i18n="faq_h">よくある質問</h2>
-    <div class="qa">
-        <details><summary data-i18n="q1">無料で遊べますか？</summary><p data-i18n="a1">はい、無料です。アプリ内課金はありません。</p></details>
-        <details><summary data-i18n="q2">広告は出ますか？</summary><p data-i18n="a2">広告は、リワード広告（動画）だけです。「広告を見て所持金UP」や「売却額を2倍」など、見たいときに自分で選んだ場面でだけ流れます。見なくても、鯉の売却と毎日のボーナスで、所持金は増えます。</p></details>
-        <details><summary data-i18n="q3">位置情報は、何に使いますか？</summary><p data-i18n="a3">お店の名前（町名）と、近くのお店の地図、現実の天気に合わせた水面の雲のために使います。許可しなくても遊べます。取得した位置は、運営者には送られません。くわしくは、プライバシーポリシーをご覧ください。</p></details>
-        <details><summary data-i18n="q4">データは、どこに保存されますか？</summary><p data-i18n="a4">池や鯉のデータは、端末の中にだけ保存されます。アカウント登録は要りません。ランキング（国内・世界）に同意したときだけ、記録を匿名で送ります。</p></details>
-        <details><summary data-i18n="q5">対応する端末は？</summary><p data-i18n="a5">Android 8.0以上です。水面に広がる波紋の演出は、Android 13以上で表示されます。</p></details>
-        <details><summary data-i18n="q6">鯉が死んでしまうことはありますか？</summary><p data-i18n="a6">あります。鯉は少しずつ大きくなり、やがて寿命を迎えます。水質が悪いと、成長が遅れて、寿命も縮みます。5月・6月にオスとメスがそろえば子鯉が生まれて、世代がつながっていきます。</p></details>
-    </div>
-  </section>
-  <section class="closing"><div class="wrap">
-    <h2 data-i18n="close_h">今夜は、池の水面を眺めに。</h2>
-    <p data-i18n="close_p">1匹目の鯉が池に入った瞬間から、画面の向こうの時間が動き始めます。鯉ライフで、ゆっくり育つ池を、はじめませんか。</p>
-  </div></section>
-  <div class="wrap fine" data-i18n="fine">※ 画面は開発中のビルドで、表示や数値は変わることがあります。記事中の価格・数値はアプリ内のポイント（pt）です。Google Play は Google LLC の商標です。</div>
-  <div class="wrap legal"><a id="privacy" href="https://taka84104a.github.io/koi-life-privacy/ja.html" data-i18n="privacy" target="_blank" rel="noopener">プライバシーポリシー</a></div>
+    <div class="turn big" data-set="pond"><img class="on" data-m="04" src="img/pond-m04.webp" alt="" loading="lazy"></div>
+  </div>
+  <div class="turn tiles" data-set="wall"><img class="on" data-m="04" src="img/wall-m04.webp" alt="" loading="lazy"></div>
+</section>
+<section class="life">
+  <div>
+    <h2 data-i18n="h_life">生まれ、育ち、世代をつなぐ。</h2>
+    <p data-i18n="p_life">池の5月・6月に、子鯉が生まれます。鯉は育ち、老い、やがて寿命を迎えます。標準では、現実の1日で池の30日が進みます。</p>
+  </div>
+  <figure>
+    <video id="lifeVideo" controls playsinline preload="none" poster="img/life.jpg" src="video/life_ja.mp4"></video>
+    <figcaption data-i18n="cap_life">動画「鯉の一生」。1分45秒、音が出ます。</figcaption>
+  </figure>
+</section>
+<section class="clock">
+  <picture><source media="(min-width:900px)" srcset="img/clock-wide.webp"><img src="img/clock-tall.webp" alt="" loading="lazy"></picture>
+  <div>
+    <h2 data-i18n="h_clock">充電中は、<br>池の時計に。</h2>
+    <p data-i18n="p_clock">スクリーンセーバーに設定すると、鯉が泳ぐ池に時刻が浮かびます。</p>
+  </div>
+</section>
+<section class="more">
+  <h2 data-i18n="more_h">まだまだ、楽しみがあります。</h2>
+  <dl>
+    <div><dt data-i18n="t1h">池は、増やせる</dt><dd data-i18n="t1p">池ごとに、鯉の顔ぶれも、時間の進み方も、ポンプの設定も別です。</dd></div>
+    <div><dt data-i18n="t3h">毎日のボーナス</dt><dd data-i18n="t3p">毎日1回、10,000 ptがもらえます。広告を見れば、2倍です。</dd></div>
+    <div><dt data-i18n="t4h">ランキングで、歴代の記録を</dt><dd data-i18n="t4p">大きさ、長寿、ひれの長さ、ふくよかさ、スリムさ、売値、世代。育てた鯉の記録が、7つの項目で並びます。国内・世界の記録は、同意したときだけ、匿名で送ります。</dd></div>
+    <div><dt data-i18n="t5h">知恵袋を集める</dt><dd data-i18n="t5p">毎日のボーナスを受け取るたびに、錦鯉の文化や目利き、育て方の知恵が1つずつ手に入ります。まだの知恵は「？？？」と出ます。</dd></div>
+  </dl>
+</section>
+<section class="faq">
+  <h2 data-i18n="faq_h">よくある質問</h2>
+  <div>
+    <details><summary data-i18n="q1">無料で遊べますか？</summary><p data-i18n="a1">はい、無料です。アプリ内課金はありません。</p></details>
+    <details><summary data-i18n="q2">広告は出ますか？</summary><p data-i18n="a2">広告は、リワード広告（動画）だけです。「広告を見て所持金UP」や「売却額を2倍」など、見たいときに自分で選んだ場面でだけ流れます。見なくても、鯉の売却と毎日のボーナスで、所持金は増えます。</p></details>
+    <details><summary data-i18n="q3">位置情報は、何に使いますか？</summary><p data-i18n="a3">お店の名前（町名）と、近くのお店の地図、現実の天気に合わせた水面の雲のために使います。許可しなくても遊べます。取得した位置は、運営者には送られません。くわしくは、プライバシーポリシーをご覧ください。</p></details>
+    <details><summary data-i18n="q4">データは、どこに保存されますか？</summary><p data-i18n="a4">池や鯉のデータは、端末の中にだけ保存されます。アカウント登録は要りません。ランキング（国内・世界）に同意したときだけ、記録を匿名で送ります。</p></details>
+    <details><summary data-i18n="q5">対応する端末は？</summary><p data-i18n="a5">Android 13以上です。22の言語に対応しています。</p></details>
+    <details><summary data-i18n="q6">鯉が死んでしまうことはありますか？</summary><p data-i18n="a6">あります。鯉は少しずつ大きくなり、やがて寿命を迎えます。水質が悪いと、成長が遅れて、寿命も縮みます。5月・6月にオスとメスがそろえば子鯉が生まれて、世代がつながっていきます。</p></details>
+  </div>
+</section>
 </main>
-
-<!-- On the web the start button is a Google Play link. Inside the Android app (which injects window.KoiApp) it closes the intro, and the "don't show again" checkbox appears. -->
-<div class="bar" id="bar">
-  <a class="cta soon" id="start" aria-disabled="true"><span class="web-only" data-i18n="start_soon">Google Play で近日公開</span><span class="app-only" data-i18n="start" hidden>鯉ライフを始める</span></a>
-  <label class="skip" id="skip" hidden><input type="checkbox" id="skipBox"><span data-i18n="skip">次回以降表示しない</span></label>
-</div>
-<dialog id="viewer"><img alt=""><button type="button" aria-label="閉じる" data-i18n-aria-label="viewer_close">×</button></dialog>
+<footer class="end">
+  <h2 data-i18n="h_end">スマホの中に、<br>小さな池をひとつ。</h2>
+  <a class="cta" data-cta></a>
+  <p data-i18n="fine">※ 画面は開発中のビルドで、表示や数値は変わることがあります。記事中の価格・数値はアプリ内のポイント（pt）です。Google Play は Google LLC の商標です。</p>
+  <p><a id="privacy" href="https://taka84104a.github.io/koi-life-privacy/ja.html" data-i18n="privacy" target="_blank" rel="noopener">プライバシーポリシー</a></p>
+</footer>
 <script>
-  (function () {
-    // ---- Language (the Japanese text is in the HTML itself; other languages are loaded from i18n/<code>.js when chosen) ----
-    var LANGS = [['ja', '日本語'], ['en', 'English'], ['zh-CN', '简体中文'], ['zh-TW', '繁體中文'], ['ko', '한국어'], ['es', 'Español'],
-      ['fr', 'Français'], ['de', 'Deutsch'], ['it', 'Italiano'], ['pt', 'Português'], ['ru', 'Русский'], ['tr', 'Türkçe'],
-      ['in', 'Bahasa Indonesia'], ['ms', 'Bahasa Melayu'], ['vi', 'Tiếng Việt'], ['th', 'ไทย'], ['ar', 'العربية'], ['fa', 'فارسی'],
-      ['ur', 'اردو'], ['hi', 'हिन्दी'], ['bn', 'বাংলা'], ['my', 'မြန်မာ']];
-    var RTL = { ar: 1, fa: 1, ur: 1 };
-    var HTML_LANG = { 'in': 'id' };
-    var sel = document.getElementById('lang');
-    var jaTitle = document.title;
-    var nodes = Array.prototype.slice.call(document.querySelectorAll('[data-i18n],[data-i18n-alt],[data-i18n-aria-label]'));
-    nodes.forEach(function (el) {
-      el._ja = { html: el.getAttribute('data-i18n') ? el.innerHTML : null, alt: el.getAttribute('alt'), aria: el.getAttribute('aria-label') };
-    });
-    LANGS.forEach(function (l) { var o = document.createElement('option'); o.value = l[0]; o.textContent = l[1]; sel.appendChild(o); });
-    function norm(tag) {
-      var l = String(tag || '').toLowerCase();
-      if (l === 'zh-tw' || l === 'zh-hk' || l === 'zh-mo' || l.indexOf('zh-hant') === 0) return 'zh-TW';
-      if (l.indexOf('zh') === 0) return 'zh-CN';
-      var p = l.split('-')[0];
-      if (p === 'id') return 'in';
-      if (p === 'pt') return 'pt';
-      for (var i = 0; i < LANGS.length; i++) if (LANGS[i][0].toLowerCase() === p) return LANGS[i][0];
-      return null;
-    }
-    function isKnown(c) { return LANGS.some(function (l) { return l[0] === c; }); }
-    function initial() {
-      var saved = null;
-      try { saved = localStorage.getItem('koi_lang'); } catch (e) {}
-      if (saved === 'pt-BR') saved = 'pt'; // 以前の保存値（ブラジル向けだった）を読み替える
-      if (saved && isKnown(saved)) return saved;
-      var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
-      for (var i = 0; i < list.length; i++) { var c = norm(list[i]); if (c) return c; }
-      return 'en'; // not a supported language: English
-    }
-    var current = null;
-    function apply(code, dict) {
-      var root = document.documentElement;
-      document.getElementById('brand').textContent = code === 'ja' ? '鯉ライフ' : 'Koi Life';
-      root.setAttribute('lang', HTML_LANG[code] || code);
-      if (RTL[code]) root.setAttribute('dir', 'rtl'); else root.removeAttribute('dir');
-      nodes.forEach(function (el) {
-        var k, v;
-        if (el._ja.html !== null) { k = el.getAttribute('data-i18n'); v = dict ? dict[k] : el._ja.html; if (v != null) el.innerHTML = v; }
-        if (el._ja.alt !== null) { k = el.getAttribute('data-i18n-alt'); v = dict ? dict[k] : el._ja.alt; if (v != null) el.setAttribute('alt', v); }
-        if (el._ja.aria !== null) { k = el.getAttribute('data-i18n-aria-label'); v = dict ? dict[k] : el._ja.aria; if (v != null) el.setAttribute('aria-label', v); }
-      });
-      document.title = code === 'ja' ? jaTitle : 'Koi Life';
-      // The privacy policy exists in Japanese and English: Japanese for ja, English for every other language.
-      document.getElementById('privacy').href = 'https://taka84104a.github.io/koi-life-privacy/' + (code === 'ja' ? 'ja' : 'en') + '.html';
-      // Intro video: Japanese (narrated) for ja, English captions for every other language.
-      [['promo', 'promo_short'], ['promoStore', 'promo_play']].forEach(function (pair) {
-        var pv = document.getElementById(pair[0]);
-        var ps = pv && pv.querySelector('source');
-        var want = 'video/' + pair[1] + (code === 'ja' ? '' : '_en') + '.mp4';
-        if (ps && ps.getAttribute('src') !== want) { ps.setAttribute('src', want); pv.load(); }
-      });
-    }
-    function setLang(code, save) {
-      current = code;
-      sel.value = code;
-      if (save) { try { localStorage.setItem('koi_lang', code); } catch (e) {} }
-      if (code === 'ja') { apply('ja', null); return; }
-      var tbl = window.KOI_I18N = window.KOI_I18N || {};
-      if (tbl[code]) { apply(code, tbl[code]); return; }
-      var s = document.createElement('script');
-      s.src = 'i18n/' + code + '.js';
-      s.onload = function () { if (current === code && tbl[code]) apply(code, tbl[code]); };
-      document.head.appendChild(s); // on failure the page stays as it is
-    }
-    sel.addEventListener('change', function () { setLang(sel.value, true); });
-    var first = initial();
-    sel.value = first;
-    setLang(first, false);
+(function () {
+  // Google Play で公開したら true にする（入手ボタンが「近日公開」から、ストアへのリンクに替わる）
+  var PUBLISHED = false;
+  var PLAY_URL = 'https://play.google.com/store/apps/details?id=com.taka84104a.nishikigoi';
+  var $ = function (id) { return document.getElementById(id); };
+  var LANGS = [['ja', '日本語'], ['en', 'English'], ['zh-CN', '简体中文'], ['zh-TW', '繁體中文'], ['ko', '한국어'], ['es', 'Español'],
+    ['fr', 'Français'], ['de', 'Deutsch'], ['it', 'Italiano'], ['pt', 'Português'], ['ru', 'Русский'], ['tr', 'Türkçe'],
+    ['in', 'Bahasa Indonesia'], ['ms', 'Bahasa Melayu'], ['vi', 'Tiếng Việt'], ['th', 'ไทย'], ['ar', 'العربية'], ['fa', 'فارسی'],
+    ['ur', 'اردو'], ['hi', 'हिन्दी'], ['bn', 'বাংলা'], ['my', 'မြန်မာ']];
+  var RTL = { ar: 1, fa: 1, ur: 1 };
+  var JA_CTA = { get: 'Google Play で見る', start_soon: 'Google Play で近日公開' };
+  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // Inside the app: the start button closes the intro; the checkbox saves "don't show again".
-    var app = window.KoiApp;
-    if (app) {
-      var skip = document.getElementById('skip');
-      var box = document.getElementById('skipBox');
-      box.checked = !!app.getHide();
-      skip.hidden = false;
-      box.addEventListener('change', function () { app.setHide(box.checked); });
-      var start = document.getElementById('start');
-      start.removeAttribute('href');
-      start.setAttribute('role', 'button');
-      start.tabIndex = 0;
-      start.onkeydown = function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); start.click(); } };
-      start.addEventListener('click', function () { app.start(); });
-      // 最初の画面の「鯉ライフを始める」（アプリの中だけ）。下の固定バーのボタンと同じ動き。
-      var start2 = document.getElementById('start2');
-      start2.hidden = false;
-      start2.onkeydown = function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); start2.click(); } };
-      start2.addEventListener('click', function () { app.start(); });
-    }
-    // Start button: before the Google Play page exists, the web shows "coming soon" (not a link). When it is published, set PUBLISHED = true.
-    // Inside the app it is the "start" button (above), so it always shows the start label.
-    var PUBLISHED = false;
-    var PLAY_URL = 'https://play.google.com/store/apps/details?id=com.taka84104a.nishikigoi';
-    var startBtn = document.getElementById('start');
-    if (app || PUBLISHED) {
-      startBtn.classList.remove('soon');
-      startBtn.removeAttribute('aria-disabled');
-      startBtn.querySelector('.web-only').hidden = true;
-      startBtn.querySelector('.app-only').hidden = false;
-      if (!app) startBtn.setAttribute('href', PLAY_URL);
-    }
-    // Intro video: shown only on the web, and only when the file is there.
-    var vsec = document.getElementById('video');
-    if (vsec && !app && window.fetch) {
-      fetch('video/promo_short.mp4', { method: 'HEAD' }).then(function (r) { if (r.ok) vsec.hidden = false; }).catch(function () {});
-    }
+  // 入手ボタン
+  var ctas = [].slice.call(document.querySelectorAll('[data-cta]'));
+  ctas.forEach(function (a) { if (PUBLISHED) a.href = PLAY_URL; else a.classList.add('soon'); });
 
-    document.getElementById('jump').onclick = function () {
-      document.getElementById('guide').scrollIntoView();
+  // 言語（日本語は、この HTML に書いてある。ほかは i18n/<符号>.js）
+  var sel = $('lang'), jaTitle = document.title, current = null;
+  var nodes = [].slice.call(document.querySelectorAll('[data-i18n]'));
+  nodes.forEach(function (el) { el._ja = el.innerHTML; });
+  LANGS.forEach(function (l) { sel.add(new Option(l[1], l[0])); });
+  function known(c) { return LANGS.some(function (l) { return l[0] === c; }); }
+  function norm(tag) {
+    var l = String(tag || '').toLowerCase();
+    if (/^zh-(tw|hk|mo|hant)/.test(l)) return 'zh-TW';
+    if (l.indexOf('zh') === 0) return 'zh-CN';
+    var p = l.split('-')[0];
+    if (p === 'id') p = 'in';
+    return known(p) ? p : null;
+  }
+  function initial() {
+    var saved = null;
+    try { saved = localStorage.getItem('koi_lang'); } catch (e) {}
+    if (saved === 'pt-BR') saved = 'pt';
+    if (saved && known(saved)) return saved;
+    var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
+    for (var i = 0; i < list.length; i++) { var c = norm(list[i]); if (c) return c; }
+    return 'en';
+  }
+  function apply(code, d) {
+    var ja = code === 'ja', root = document.documentElement;
+    root.lang = code === 'in' ? 'id' : code;
+    if (RTL[code]) root.dir = 'rtl'; else root.removeAttribute('dir');
+    nodes.forEach(function (el) { var v = d ? d[el.getAttribute('data-i18n')] : el._ja; if (v != null) el.innerHTML = v; });
+    $('brand').textContent = ja ? '鯉ライフ' : 'Koi Life';
+    document.title = ja ? jaTitle : 'Koi Life — ' + document.querySelector('h1').innerHTML.replace(/<br>/g, /^zh/.test(code) ? '' : ' ');
+    ctas.forEach(function (a) { a.textContent = (d || JA_CTA)[PUBLISHED ? 'get' : 'start_soon']; });
+    $('card').src = 'img/card_' + code + '.webp';
+    $('book').src = 'img/book_' + code + '.webp';
+    $('privacy').href = 'https://taka84104a.github.io/koi-life-privacy/' + (ja ? 'ja' : 'en') + '.html';
+    var life = 'video/life_' + (ja ? 'ja' : 'en') + '.mp4';
+    if ($('lifeVideo').getAttribute('src') !== life) $('lifeVideo').src = life;
+  }
+  function setLang(code, save) {
+    current = code; sel.value = code;
+    if (save) { try { localStorage.setItem('koi_lang', code); } catch (e) {} }
+    if (code === 'ja') { apply('ja', null); return; }
+    var t = window.KOI_I18N = window.KOI_I18N || {};
+    if (t[code]) { apply(code, t[code]); return; }
+    var s = document.createElement('script');
+    s.src = 'i18n/' + code + '.js';
+    s.onload = function () { if (current === code && t[code]) apply(code, t[code]); };
+    document.head.appendChild(s);
+  }
+  sel.onchange = function () { setLang(sel.value, true); };
+  setLang(initial(), false);
+
+  // 冒頭の池: 見えている間だけ動かす。動きを減らす設定では、静止画のまま
+  var hero = $('heroVideo');
+  if (!calm) {
+    new IntersectionObserver(function (e) { if (e[0].isIntersecting) hero.play().catch(function () {}); else hero.pause(); }).observe(hero);
+  }
+
+  // エサ: 池かボタンを押すと、鯉が寄ってくる録画を一度流す
+  var pond = $('pond'), fv = $('feedVideo'), fi = $('feedImg');
+  function feed() {
+    pond.classList.add('playing');
+    if (calm) { fi.src = 'img/feed-after.jpg'; return; }
+    fv.hidden = false; fv.currentTime = 0; fv.play().catch(function () {});
+  }
+  pond.onclick = feed;
+  $('feedBtn').onclick = function () {
+    var r = pond.getBoundingClientRect();
+    if (r.top < 0 || r.bottom > innerHeight) pond.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' });
+    feed();
+  };
+
+  // 四季: 押すと、大きな池と、75テーマの壁が、いっしょに変わる
+  var btns = [].slice.call(document.querySelectorAll('#months button')), turns = [].slice.call(document.querySelectorAll('.turn'));
+  btns.forEach(function (b) {
+    var m = b.getAttribute('data-m');
+    b.onclick = function () {
+      btns.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      turns.forEach(function (box) {
+        var img = box.querySelector('[data-m="' + m + '"]');
+        function show() {
+          if (b.getAttribute('aria-pressed') !== 'true') return;
+          [].forEach.call(box.children, function (x) { x.classList.toggle('on', x === img); });
+        }
+        if (img && img.complete) { show(); return; }
+        if (!img) {
+          img = new Image(); img.alt = ''; img.setAttribute('data-m', m);
+          img.src = 'img/' + box.getAttribute('data-set') + '-m' + m + '.webp'; box.appendChild(img);
+        }
+        img.onload = function () { requestAnimationFrame(function () { requestAnimationFrame(show); }); };
+      });
     };
-    var viewer = document.getElementById('viewer');
-    if (viewer.showModal) {
-      var large = viewer.querySelector('img');
-      viewer.onclick = function () { viewer.close(); };
-      document.querySelectorAll('.phone img').forEach(function (image) {
-        var zoom = document.createElement('button');
-        zoom.type = 'button';
-        zoom.className = 'zoom';
-        zoom.setAttribute('aria-haspopup', 'dialog');
-        image.parentNode.insertBefore(zoom, image);
-        zoom.appendChild(image);
-        zoom.onclick = function () {
-          large.src = image.src;
-          large.alt = image.alt;
-          viewer.setAttribute('aria-label', image.alt);
-          viewer.showModal();
-        };
-      });
-    }
-    var buttons = document.querySelectorAll('.tabs button');
-    buttons.forEach(function (button) {
-      button.onclick = function () {
-        buttons.forEach(function (item) {
-          item.setAttribute('aria-pressed', String(item === button));
-          document.getElementById(item.getAttribute('aria-controls')).hidden = item !== button;
-        });
-      };
-    });
-  })();
+  });
+})();
 </script>
+</body>
+</html>
